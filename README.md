@@ -126,11 +126,12 @@ Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der
 * **Beiträge und kommerzielle Rechte:** Beitragende behalten das
   Urheberrecht an ihren Beiträgen. Für neue urheberrechtlich geschützte
   Beiträge ist vor dem Merge die Zustimmung zur [Contributor License Agreement
-  (CLA)](CLA.md) erforderlich. Sie räumt `Ben1991` eine nicht ausschließliche
+  (CLA)](CLA.md) erforderlich. Der Annahmekommentar erfasst ausdrücklich auch
+  eigene geschützte Beiträge, die bereits im selben PR eingereicht wurden, und
+  spätere Updates dieses PRs. Die CLA räumt `Ben1991` eine nicht ausschließliche
   Lizenz ein, die auch kommerzielle Nutzung und Unterlizenzierung erlaubt.
-  Damit kann der Autor kommerzielle oder duale Lizenzen anbieten. Die CLA gilt
-  nicht rückwirkend für frühere Beiträge; diese brauchen eine gesonderte
-  ausdrückliche Vereinbarung.
+  Frühere Beiträge außerhalb dieses PRs werden nicht rückwirkend erfasst; sie
+  benötigen eine gesonderte ausdrückliche Vereinbarung.
 
 Bei Interesse an einer kommerziellen Lizenz kontaktiere mich bitte direkt über
 GitHub.

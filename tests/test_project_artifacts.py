@@ -201,7 +201,10 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("retain the copyright", cla)
         self.assertIn("from your own GitHub account", cla)
         self.assertIn("every co-author", cla.lower())
+        self.assertIn("same pull request", cla)
+        self.assertIn("later updates to your contribution", cla)
         self.assertIn("CLA.md Version 1.0", pr_template)
+        self.assertIn("diesem PR", pr_template)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(

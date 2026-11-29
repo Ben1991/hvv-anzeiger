@@ -50,13 +50,15 @@ auch die kommerzielle Nutzung sowie Unterlizenzierung umfasst. So kann der
 Autor gesonderte kommerzielle oder duale Lizenzen anbieten, ohne dass
 Beitragende ihr Copyright abtreten.
 
-Die CLA gilt nur für Beiträge, die nach Zustimmung eingereicht werden. Bereits
-eingereichte oder angenommene Beiträge werden nicht rückwirkend erfasst; für
-abweichende Rechte daran ist eine gesonderte ausdrückliche Vereinbarung nötig.
-Issues, Featurewünsche, Diskussionen und Code-Reviews ohne urheberrechtlich
-schützbares eingereichtes Werk erfordern keine CLA. Bei mehreren Autorinnen
-oder Autoren muss jede Person von ihrem eigenen GitHub-Konto zustimmen. Die
-Annahme wird als PR-Kommentar festgehalten; Maintainer prüfen sie vor dem Merge.
+Die CLA gilt grundsätzlich für nach der Zustimmung eingereichte Beiträge.
+Der Annahmekommentar muss aber ausdrücklich auch die eigenen geschützten
+Beiträge im selben PR erfassen, die bereits vor dem Kommentar eingereicht
+wurden, sowie spätere Updates dieses PRs bis zum Merge. Andere frühere Beiträge
+werden dadurch nicht rückwirkend erfasst; für sie wäre eine gesonderte
+Vereinbarung nötig. Issues, Featurewünsche, Diskussionen und Code-Reviews ohne
+urheberrechtlich schützbares Werk erfordern keine CLA. Bei mehreren Autorinnen
+oder Autoren muss jede Person die Annahme von ihrem eigenen GitHub-Konto
+abgeben. Maintainer prüfen alle Annahmen vor dem Merge.
 
 ## Lokale Prüfung
 

@@ -9,21 +9,27 @@ author to separately offer commercial licensing.
 
 ## Scope and acceptance
 
-This agreement applies only to copyrightable material that you intentionally
-submit to the Project after accepting this version of the agreement. It does
-not apply to issue reports, feature requests, discussions, or other material
-that is not a copyrightable work. It does not change the terms for contributions
-submitted or accepted before your acceptance; those require a separate express
-agreement if different rights are desired.
+This agreement applies to copyrightable material that you intentionally
+submit to the Project after accepting this version. It does not apply to issue
+reports, feature requests, discussions, or other material that is not a
+copyrightable work.
+
+Your acceptance comment on a pull request also expressly covers copyrightable
+material that you authored and submitted in that same pull request before
+posting the comment, together with later updates to your contribution in that
+pull request through merge. This specific scope for the current pull request
+does not cover your contributions in other, earlier pull requests or other
+previously accepted work; those require a separate express agreement if
+different rights are desired.
 
 To accept, comment on the pull request from your own GitHub account with:
 
-> I have read and agree to CLA.md version 1.0. My GitHub account is @USERNAME, and I confirm that I am authorized to grant the rights described in it.
+> I have read and agree to CLA.md version 1.0, including for my copyrightable contributions in this pull request and later updates to them. My GitHub account is @USERNAME, and I confirm that I am authorized to grant the rights described in it.
 
 Replace `@USERNAME` with your account name. Every co-author of submitted
-copyrightable work must accept separately. Maintainers should verify acceptance
-before merging. If this agreement is materially revised, a new acceptance is
-required for later contributions.
+copyrightable work must accept separately. Maintainers should verify each
+acceptance before merging. If this agreement is materially revised, a new
+acceptance is required for later contributions.
 
 ## Copyright and license grant
 

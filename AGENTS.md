@@ -40,12 +40,15 @@ Release-Regeln haben Vorrang.
   bleiben an erster Stelle. Bestehende Drittanbieter-Copyright- und
   Lizenzhinweise in Vendored-Dateien bleiben unverändert.
 - Für jeden neuen, urheberrechtlich geschützten Beitrag muss die einreichende
-  Person vor dem Merge der `CLA.md` ausdrücklich zustimmen. Prüfe die Zustimmung
-  jedes Co-Autors aus dessen eigenem GitHub-Konto. Die CLA räumt Ben1991 eine
-  nicht ausschließliche, kommerzielle und unterlizenzierbare Nutzungslizenz ein;
-  das Copyright bleibt bei den Beitragenden. Keine rückwirkende Anwendung auf
-  frühere Beiträge. Issue-Berichte und Featurewünsche ohne schützbares Werk
-  benötigen keine Zustimmung.
+  Person vor dem Merge der `CLA.md` ausdrücklich zustimmen; der Kommentar muss
+  auch die eigenen geschützten Beiträge im selben PR (einschließlich früher im
+  PR eingereichter Inhalte und Updates bis zum Merge) erfassen. Prüfe die
+  Zustimmung jedes Co-Autors aus dessen eigenem GitHub-Konto. Die CLA räumt
+  Ben1991 eine nicht ausschließliche, kommerzielle und unterlizenzierbare
+  Nutzungslizenz ein; das Copyright bleibt bei den Beitragenden. Frühere
+  Beiträge außerhalb dieses PRs werden nicht rückwirkend erfasst.
+  Issue-Berichte und Featurewünsche ohne schützbares Werk benötigen keine
+  Zustimmung.
 
 ## Geräte- und Installationskompatibilität
 
