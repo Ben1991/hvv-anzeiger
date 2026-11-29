@@ -1,9 +1,17 @@
-# Haltestellen für ESP32/CYD ändern
+# Haltestellen und Routen für ESP32/CYD einstellen
 
-Das eigenständige Profil `hvv-cyd` fragt Geofox direkt ab. Du kannst
-Haltestellen und Routen im Heimnetz am Smartphone oder Computer bearbeiten.
+Das eigenständige Profil `hvv-cyd` fragt Geofox direkt ab. Nach der einmaligen
+Aktivierung kannst du Haltestellen und Routen am Handy oder Computer im selben
+privaten WLAN ändern. Gespeicherte Einstellungen bleiben im Flash des CYD und
+überstehen Neustarts. Ein Pi, Home Assistant, Cloud-Dienst oder Firmware-Upload
+für normale Änderungen ist nicht erforderlich.
 
 ## Im Browser konfigurieren
+
+Voraussetzung: Führe zuerst die [CYD-Ersteinrichtung](esp32-setup.md#schnellstart-für-windows-cyd-einrichten-und-flashen)
+aus. Dabei entstehen das private `esphome/secrets.yaml` und das lokale Profil
+`esphome/hvv-cyd.local.yaml`. Die Seite bleibt deaktiviert, bis du das folgende
+Webpasswort ergänzt und die Firmware erneut überträgst.
 
 - **Benutzername** `cyd`
 - **Passwort** der selbst gewählte Wert von `cyd_web_password` in
@@ -11,8 +19,9 @@ Haltestellen und Routen im Heimnetz am Smartphone oder Computer bearbeiten.
 
 1. Lege in deiner privaten Datei `esphome/secrets.yaml` einen neuen Eintrag
    `cyd_web_password` mit einem eigenen zufälligen Passwort aus 16 bis 64
-   Buchstaben (A–Z, a–z) und Ziffern an. Ersetze im Beispiel den Platzhalter
-   durch dein Passwort.
+   ASCII-Buchstaben (A–Z, a–z) und Ziffern an. Ersetze im Beispiel den
+   Platzhalter durch dein Passwort. Dieses Webpasswort ist getrennt vom
+   WLAN-Passwort und den Geofox-Zugangsdaten.
 
    ```yaml
    cyd_web_password: "DEIN_EIGENES_PASSWORT"
@@ -26,32 +35,55 @@ Haltestellen und Routen im Heimnetz am Smartphone oder Computer bearbeiten.
      hvv_cyd_web_password: !secret cyd_web_password
    ```
 
-   Bau und übertrage die Firmware. Das ist auch nötig, wenn du das Passwort
-   später änderst. Ohne diese Einstellung bleibt der Webzugang aus.
-3. Öffne im selben WLAN-Netz `http://hvv-cyd.local:8080` oder verwende die
-   lokale IPv4-Adresse mit Port `8080`. Der Benutzername lautet `cyd`.
-   Gib dein neu angelegtes Webpasswort ein.
-4. Suche eine Haltestelle nach Namen und wähle den passenden Ort aus den
-   Treffern. Ein Kürzel aus bis zu drei Buchstaben oder Ziffern ist optional.
-   Lade die verfügbaren Linien und wähle für jede Route eine Linie und eine
-   Richtung oder Zielstation. Eine Zielstation filtert Fahrten, die über den
-   ausgewählten Halt führen. Die Vorschläge für Linien und Richtungen liefert
-   Geofox anhand des aktuellen Fahrplans.
-5. Klicke auf **Speichern**. Warte auf **Gespeichert** und prüfe die Verbindung
-   auf dem Display. Bis zu vier Haltestellen mit jeweils bis zu acht Routen
-   sind möglich. Die Auswahl bleibt nach einem Neustart erhalten.
+   Baue und übertrage die Firmware mit dem üblichen
+   [CYD-Updateablauf](esp32-setup.md#firmware-aktualisieren). Das ist einmal
+   zum Einschalten der Webseite und bei jeder Passwortänderung nötig. Ohne
+   diese Einstellung bleibt der Webzugang deaktiviert.
+3. Verbinde dein Handy oder deinen Computer mit demselben privaten WLAN wie das
+   CYD. Öffne `http://hvv-cyd.local:8080` oder `http://<CYD-IPv4-Adresse>:8080`
+   (zum Beispiel `http://192.168.1.50:8080`). Melde dich mit Benutzername
+   `cyd` und dem Webpasswort aus `secrets.yaml` an. IPv6-Verbindungen werden
+   abgewiesen. Verwende keine Router-Portfreigabe und keinen öffentlichen
+   Tunnel.
+4. Klicke auf **Haltestelle hinzufügen**, suche den Namen und wähle den Treffer
+   mit dem richtigen Ort. Bei gleichnamigen Haltestellen musst du den Ort
+   ausdrücklich auswählen. Offizieller Name, Ort und Geofox-Kennung werden aus
+   dem Treffer übernommen; eine Kennung musst du nicht selbst suchen.
+5. Das **Anzeige-Kürzel** ist optional: lasse es leer oder trage bis zu drei
+   Buchstaben/Ziffern ein, die neben den Abfahrten erscheinen sollen, z. B.
+   `AL`. Klicke auf **Verfügbare Linien laden** und wähle eine Linie. Wähle
+   dann den Filter **Richtung**, um einen Linienast auszuwählen, oder
+   **Zielstation**, um Fahrten zu einem bestimmten Halt zu filtern. Jede Route
+   enthält genau eine Linie und genau einen Filter. Mit **Route hinzufügen**
+   und **Haltestelle hinzufügen** legst du weitere Einträge an. Möglich sind
+   bis zu vier Haltestellen mit je acht Routen. Die Hilfetexte erklären jedes
+   Eingabefeld.
+6. Klicke auf **Speichern**. Während des Schreibens zeigt die Seite den Status
+   an. Erst **Gespeichert** bestätigt die Übernahme. Bei einem Fehler bleiben
+   deine Eingaben im Formular; prüfe das WLAN und klicke erneut auf
+   **Speichern**. Bei einer Geofox-Wartezeit wird **Wiederholen** nach Ablauf
+   der angezeigten Pause freigeschaltet. Prüfe danach die Abfahrten am CYD.
 
-Der Webzugang verwendet HTTP mit Passwort im privaten IPv4-Subnetz des CYD.
-Verwende ihn in einem vertrauenswürdigen WLAN ohne Portweiterleitung. IPv6-
-Verbindungen zur Einstellungsseite werden abgewiesen. Die Verbindung zwischen
-CYD und Geofox verwendet HTTPS mit Zertifikatsprüfung.
+Die Seite zeigt Geofox-Kennungen und technische Antworten nicht an.
+Geofox-Zugangsdaten bleiben in der Firmware. Das CYD spricht Geofox direkt
+über HTTPS mit Zertifikatsprüfung an. Suchanfragen werden gebündelt und
+nacheinander gesendet. Der Gerätezugriff ist auf private IPv4-Adressen im
+selben WLAN-Subnetz beschränkt; native IPv6-Verbindungen werden abgewiesen.
+Basic-Auth über HTTP schützt nicht gegen Mitlesen in einem nicht
+vertrauenswürdigen WLAN. Verwende daher nur dein privates WLAN ohne
+Gastnetz-Weiterleitung, Portfreigabe oder Tunnel.
 
 Ein bisheriges YAML-Profil wird beim ersten Öffnen als Ausgangspunkt angezeigt.
-Wähle die Linien und Filter aus Geofox neu aus, bevor du zum ersten Mal
-speicherst. Um wieder ausschließlich `hvv_stations_json` zu verwenden, entferne
-die Einstellung `hvv_cyd_web_password` und übertrage die Firmware erneut.
-Ein gespeicherter Satz bleibt im Flash erhalten und wird bei erneuter
-Aktivierung der Seite wieder geladen.
+Haltestellen und Kürzel bleiben erhalten; für jede Route wählst du Linie und
+Filter einmal aus den aktuellen Geofox-Vorschlägen neu aus. Beim ersten
+bestätigten **Speichern** schreibt das Gerät die Auswahl dauerhaft in seinen
+Flash. Danach hat diese gespeicherte Auswahl Vorrang vor
+`hvv_stations_json`. Das YAML-Profil bleibt als Ersteinrichtungs- und
+Wiederherstellungsweg verfügbar. Entfernst du die Passwort-Substitution und
+überträgst die Firmware erneut, ist die Webseite aus und das Gerät zeigt wieder
+die YAML-Startwerte. Der gespeicherte Satz bleibt im Gerätespeicher, wird bei
+deaktiviertem Webzugang aber nicht geladen. Aktivierst du die Seite später
+erneut, wird der letzte gespeicherte Satz wieder übernommen.
 
 ## Eine Haltestelle eintragen (YAML)
 

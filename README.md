@@ -503,12 +503,14 @@ verschlüsselte ESPHome-API optional zur Anzeige der Gerätesensoren nutzen.
 3. Prüfe auf dem Display die Uhrzeit und die Beispielabfahrten. Bei Problemen
    hilft der [Funktionscheck](docs/esp32-setup.md#4-funktion-am-gerät-prüfen).
 4. Aktiviere [die lokale Konfigurationsseite](docs/esp32-stations.md#im-browser-konfigurieren)
-   einmalig per Firmware-Update. Öffne am Handy oder Computer im selben WLAN
-   `http://hvv-cyd.local:8080`. Der Benutzername lautet `cyd`. Das Webpasswort
-   legst du in `esphome/secrets.yaml` unter `cyd_web_password` selbst fest.
-   Ohne eigenes Passwort bleibt die Seite deaktiviert.
-   Suche eine Haltestelle, lade ihre Linien, wähle pro Linie eine Richtung
-   oder Zielstation und speichere. Weitere Änderungen sind direkt im Browser möglich.
+   einmalig per Firmware-Update und setze in `esphome/secrets.yaml` ein eigenes
+   Webpasswort. Öffne danach im selben privaten WLAN
+   `http://hvv-cyd.local:8080` und melde dich als `cyd` an. Suche eine
+   Haltestelle, wähle ihre Linien und je Linie eine Richtung oder Zielstation
+   und speichere. Gespeicherte Einstellungen bleiben im CYD erhalten; weitere
+   Änderungen gehen direkt im Browser. Die
+   [Schritt-für-Schritt-Anleitung](docs/esp32-stations.md#im-browser-konfigurieren)
+   erklärt auch Fehlerbehebung und YAML-Wiederherstellung.
 
 [Design-Prototyp für die Haltestellenverwaltung](https://id-preview--fad7dbae-eefe-486c-8f53-d21cc349bfcf.lovable.app)
 
@@ -573,12 +575,13 @@ Oberfläche. Zusätzlich sind Home Assistant und ESP32-Displays mit ESPHome mög
 Pi+ILI und ESP32+CYD sind zwei eigenständige Systeme. Beide beziehen Geofox-
 Daten, filtern und sortieren Abfahrten und zeigen sie lokal an. Das Pi-System
 nutzt den Python-Dienst und seine Weboberfläche. Das CYD ruft Geofox direkt
-ab. Seine Haltestellen kommen aus der lokalen Konfigurationsseite oder dem
-ESPHome-Profil.
+ab. Seine Haltestellen werden einmalig aus dem ESPHome-Profil als Startwerte
+geladen und nach dem Speichern im Flash des CYD gehalten. Das lokale
+ESPHome-Profil bleibt als Einrichtungs- und Wiederherstellungsweg verfügbar.
 
 | Funktion | Pi+ILI | ESP32+CYD | Pi-Weboberfläche |
 |---|---:|---:|---:|
-| Haltestellen, Linien und Ziele | `config.json` | lokale Konfigurationsseite oder ESPHome-Profil | Pi-Konfiguration editieren |
+| Haltestellen, Linien und Ziele | `config.json` | Browser-Konfigurationsseite (Flash); YAML als Fallback | Pi-Konfiguration editieren |
 | Geofox-Abruf und Sortierung | Python-Backend | ESP32-Firmware | ✓ |
 | Display und Nachtmodus | ILI direkt am Pi | CYD-Firmware | Browseranzeige |
 | Helligkeit und Neustart | Pi-Hardware/systemd | ESPHome-Steuerung/OTA | Dienststeuerung |
@@ -587,9 +590,20 @@ ESPHome-Profil.
 
 Die Ausgaben beider Systeme folgen demselben versionierten Display-Datenmodell;
 Konfiguration und Laufzeit bleiben getrennt. Pi-Änderungen erfolgen über die
-Weboberfläche oder `config.json`. CYD-Haltestellen liegen in
-`esphome/hvv-cyd.local.yaml` und werden erst nach einem neuen Firmware-Flash
-aktiv. Siehe [Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
+Weboberfläche oder `config.json`. CYD-Änderungen erfolgen nach der einmaligen
+Aktivierung im Browser und werden im Gerätespeicher gehalten.
+`esphome/hvv-cyd.local.yaml` liefert die Startwerte und dient als Alternative
+zur Wiederherstellung. Siehe
+[Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
+
+Die Playwright-Ende-zu-Ende-Prüfung belegt den Browserablauf mit simulierten
+Geräte- und Geofox-Antworten. Die Screenshots zeigen den gespeicherten
+Happy Path und den Fehlerpfad, bei dem die Eingaben nach einem fehlgeschlagenen
+Speichervorgang im Formular erhalten bleiben:
+
+| Gespeichert | Speicherfehler, Eingaben bleiben erhalten |
+|---|---|
+| ![CYD-Konfiguration nach erfolgreichem Speichern](docs/screenshots/cyd-config-happy.png) | ![CYD-Konfiguration nach fehlgeschlagenem Speichern mit erhaltenen Eingaben](docs/screenshots/cyd-config-unhappy.png) |
 
 ![Beispielhafte Abfahrten ab Jungfernstieg Richtung Hauptbahnhof mit Bus, U-Bahn und S-Bahn](docs/hvv-anzeiger-preview.png)
 

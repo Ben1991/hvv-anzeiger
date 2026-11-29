@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
 const pageSource = readFileSync(
@@ -14,6 +15,9 @@ const lines = [
 ];
 
 test.use({ viewport: { width: 375, height: 780 }, hasTouch: true });
+
+const screenshots = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
+mkdirSync(screenshots, { recursive: true });
 
 test("CYD editor handles stale search, validation and a retryable save", async ({ page }) => {
   let oldSearchArrived;
@@ -93,6 +97,9 @@ test("CYD editor handles stale search, validation and a retryable save", async (
   await expect(page.getByText("Speichern im Gerät fehlgeschlagen.")).toBeVisible();
   await expect(label).toHaveValue("");
   await expect(page.getByText("Gewähltes Ziel · Mitte")).toBeVisible();
+  await page.screenshot({
+    path: `${screenshots}/cyd-config-unhappy.png`, fullPage: true,
+  });
   await save.click();
   await expect(page.getByText("Gespeichert.", { exact: true })).toBeVisible();
   expect(saved).toMatchObject([{
@@ -101,6 +108,9 @@ test("CYD editor handles stale search, validation and a retryable save", async (
       { line: "22", kind: "target", stop_ids: [mitte.id] },
     ],
   }]);
+  await page.screenshot({
+    path: `${screenshots}/cyd-config-happy.png`, fullPage: true,
+  });
   await page.reload();
   await expect(page.getByRole("heading", { name: "Altona" })).toBeVisible();
   await expect(page.getByText("Gewähltes Ziel · Mitte")).toBeVisible();
