@@ -40,12 +40,23 @@ vollständig ausfüllen und nicht zutreffende Punkte kurz kennzeichnen.
 
 ## Lizenz der Beiträge
 
-Das Projekt steht unter der GNU General Public License Version 3
-(`GPL-3.0-only`) in Kombination mit der Commons Clause v1.0
-(`GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0`). Neue Beiträge werden
-unter denselben Lizenzbedingungen bereitgestellt. Beitragende behalten das
-Urheberrecht an ihren eigenen Beiträgen. Für bereits angenommene Beiträge
-gelten die zum Zeitpunkt ihrer Einreichung vereinbarten Lizenzbedingungen.
+Das Projekt wird öffentlich unter der GNU GPLv3 in Kombination mit der Commons
+Clause v1.0 (`GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0`) bereitgestellt.
+Beitragende behalten das Urheberrecht an ihren
+Beiträgen. Für neue, urheberrechtlich geschützte Beiträge muss jede beitragende
+Person vor dem Merge der [CLA.md](CLA.md) ausdrücklich zustimmen. Damit erhält
+Ben1991 eine nicht ausschließliche, dauerhafte und gebührenfreie Lizenz, die
+auch die kommerzielle Nutzung sowie Unterlizenzierung umfasst. So kann der
+Autor gesonderte kommerzielle oder duale Lizenzen anbieten, ohne dass
+Beitragende ihr Copyright abtreten.
+
+Die CLA gilt nur für Beiträge, die nach Zustimmung eingereicht werden. Bereits
+eingereichte oder angenommene Beiträge werden nicht rückwirkend erfasst; für
+abweichende Rechte daran ist eine gesonderte ausdrückliche Vereinbarung nötig.
+Issues, Featurewünsche, Diskussionen und Code-Reviews ohne urheberrechtlich
+schützbares eingereichtes Werk erfordern keine CLA. Bei mehreren Autorinnen
+oder Autoren muss jede Person von ihrem eigenen GitHub-Konto zustimmen. Die
+Annahme wird als PR-Kommentar festgehalten; Maintainer prüfen sie vor dem Merge.
 
 ## Lokale Prüfung
 

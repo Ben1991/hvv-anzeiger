@@ -12,7 +12,15 @@ License: GNU General Public License version 3 (GPL-3.0-only)
 
 Licensor: Ben1991 (Benjamin Maier)
 
-The original copyright holder, Ben1991 (Benjamin Maier), reserves all commercial rights in the software and hardware builds containing it, including the rights to commercially sell or distribute them and to grant separate commercial or dual licenses.
+Ben1991 (Benjamin Maier) retains all rights in the contributions he authored.
+For new contributions covered by `CLA.md`, contributors retain their copyright
+and grant Ben1991 a non-exclusive, perpetual, irrevocable, royalty-free right
+to use, modify, commercially distribute, and sublicense those contributions,
+including through separate commercial or dual licenses. This grant is not an
+assignment and does not apply retroactively to earlier contributions; a
+separate express agreement is required for them. Ben1991 retains the right to
+commercially sell and distribute his own work and to offer commercial or dual
+licenses for the rights granted under the CLA.
 
 The full GNU General Public License version 3 follows unchanged.
 

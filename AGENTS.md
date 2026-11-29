@@ -30,17 +30,22 @@ Release-Regeln haben Vorrang.
   Beiträge zur Weiterentwicklung sind willkommen.
 - Dritte dürfen die Software, abgeleitete Versionen, kostenpflichtige Dienste
   auf ihrer Basis oder vorbespielte Hardware-Geräte nicht ohne ausdrückliche
-  schriftliche Genehmigung kommerziell anbieten. Die kommerziellen Rechte
-  verbleiben beim ursprünglichen Autor Ben1991. Behaupte keine weitergehende
-  kommerzielle Freigabe; verweise für Anfragen auf den Autor.
+  schriftliche Genehmigung kommerziell anbieten. Ben1991 kann eigene Beiträge
+  sowie Beiträge, die von der akzeptierten CLA erfasst sind, kommerziell nutzen
+  und unterlizenzieren. Beitragende behalten ihr Copyright; unterstelle keine
+  Rechteübertragung und keine rückwirkende CLA-Wirkung. Verweise für
+  kommerzielle Freigaben auf den Autor.
 - Für neu verfasste, projektinterne Quell- und Laufzeitdateien den
   Lizenzkopf aus `README.md` verwenden. Shebangs und Encoding-Deklarationen
   bleiben an erster Stelle. Bestehende Drittanbieter-Copyright- und
   Lizenzhinweise in Vendored-Dateien bleiben unverändert.
-- Beitragende behalten das Urheberrecht an eigenen Beiträgen. Unterstelle
-  weder eine Rechteübertragung noch eine rückwirkende Lizenzänderung für
-  bereits angenommene Beiträge; prüfe bei entsprechenden Änderungen die
-  bestehenden Hinweise in `CONTRIBUTING.md`.
+- Für jeden neuen, urheberrechtlich geschützten Beitrag muss die einreichende
+  Person vor dem Merge der `CLA.md` ausdrücklich zustimmen. Prüfe die Zustimmung
+  jedes Co-Autors aus dessen eigenem GitHub-Konto. Die CLA räumt Ben1991 eine
+  nicht ausschließliche, kommerzielle und unterlizenzierbare Nutzungslizenz ein;
+  das Copyright bleibt bei den Beitragenden. Keine rückwirkende Anwendung auf
+  frühere Beiträge. Issue-Berichte und Featurewünsche ohne schützbares Werk
+  benötigen keine Zustimmung.
 
 ## Geräte- und Installationskompatibilität
 

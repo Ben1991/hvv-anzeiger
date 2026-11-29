@@ -181,6 +181,10 @@ class ProjectArtifactTest(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+        cla = (ROOT / "CLA.md").read_text(encoding="utf-8")
+        pr_template = (
+            ROOT / ".github" / "pull_request_template.md"
+        ).read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         codeowners = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
         project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
@@ -189,6 +193,15 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("/security/advisories/new", security)
         self.assertIn("Keine echten Geofox-Zugangsdaten", security)
         self.assertIn("Pull Request", contributing)
+        self.assertIn("nicht ausschließliche", contributing)
+        self.assertIn("vor dem Merge", contributing)
+        self.assertIn("nicht rückwirkend", contributing)
+        self.assertIn("sublicenses or separate", cla)
+        self.assertIn("commercial", cla)
+        self.assertIn("retain the copyright", cla)
+        self.assertIn("from your own GitHub account", cla)
+        self.assertIn("every co-author", cla.lower())
+        self.assertIn("CLA.md Version 1.0", pr_template)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(

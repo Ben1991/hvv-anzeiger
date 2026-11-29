@@ -54,6 +54,10 @@ Beispiel ergänzen. Andernfalls „Nicht erforderlich“. -->
 
 <!-- Worauf sollen Reviewer besonders achten? -->
 
+CLA für neue urheberrechtlich geschützte Beiträge:
+- [ ] Jede beitragende Person hat CLA.md Version 1.0 als Kommentar von ihrem eigenen GitHub-Konto ausdrücklich angenommen.
+- [ ] Die Annahme aller Co-Autoren wurde geprüft; bei Issue-/Featurewunsch-PRs ohne schützbares Werk: nicht zutreffend.
+
 ---
 
 This change has been created with the support of Codex. Please review carefully to confirm that the acceptance criteria are met.
