@@ -59,9 +59,6 @@ def main():
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="hvv-") as directory:
         target = Path(directory) / "esphome"
-        version_target = Path(directory) / "hvv_display"
-        version_target.mkdir()
-        shutil.copy2(ROOT / "hvv_display" / "VERSION", version_target / "VERSION")
         shutil.copytree(
             ROOT / "esphome",
             target,
