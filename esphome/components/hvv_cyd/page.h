@@ -427,7 +427,9 @@ async function init() {
 }
 async function loadAppInfo() {
   try {
-    const response = await fetch('/api/info', {cache:'no-store'});
+    const response = await fetch('/api/info', {
+      headers: {'X-HVV-Config':'1'}, cache:'no-store'
+    });
     if (!response.ok) return;
     const data = await response.json();
     const version = data.meta && data.meta.version;
