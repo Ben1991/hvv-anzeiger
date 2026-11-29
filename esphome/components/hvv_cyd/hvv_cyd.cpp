@@ -23,6 +23,7 @@
 #include <mbedtls/base64.h>
 #include <nvs.h>
 #include <algorithm>
+#include <cstring>
 
 namespace esphome::hvv_cyd {
 namespace {
