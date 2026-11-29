@@ -218,6 +218,7 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("GITHUB_TOKEN", cla_checker)
         self.assertIn("missing_acceptances", cla_checker)
         self.assertIn("github_username_from_email", cla_checker)
+        self.assertIn('CLA_RIGHTS_HOLDER = "Ben1991"', cla_checker)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(

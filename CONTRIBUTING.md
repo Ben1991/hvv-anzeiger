@@ -58,11 +58,14 @@ werden dadurch nicht rückwirkend erfasst; für sie wäre eine gesonderte
 Vereinbarung nötig. Issues, Featurewünsche, Diskussionen und Code-Reviews ohne
 urheberrechtlich schützbares Werk erfordern keine CLA. Bei mehreren Autorinnen
 oder Autoren muss jede Person die Annahme von ihrem eigenen GitHub-Konto
-abgeben. Ein CI-Schritt prüft die CLA-Version, den Wortlaut, den GitHub-Account
-und alle erkennbaren Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet
-werden können, müssen Commit-E-Mail-Adressen mit GitHub verknüpft sein; für
-Co-Autor-Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Maintainer
-prüfen alle Annahmen vor dem Merge.
+abgeben. `Ben1991` muss als Rechteinhaber keine Lizenz an sich selbst erteilen;
+CI nimmt daher nur seine eigenen Beiträge von der Zustimmung aus. Andere
+Mitwirkende müssen zustimmen, auch wenn `Ben1991` den PR eröffnet hat. Der
+CI-Schritt prüft die CLA-Version, den Wortlaut, den GitHub-Account und alle
+erkennbaren Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet werden
+können, müssen Commit-E-Mail-Adressen mit GitHub verknüpft sein; für Co-Autor-
+Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Maintainer prüfen alle
+Annahmen vor dem Merge.
 
 ## Lokale Prüfung
 

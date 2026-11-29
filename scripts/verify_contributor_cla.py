@@ -20,6 +20,7 @@ from typing import Any
 from urllib.parse import quote
 
 API_ROOT = "https://api.github.com"
+CLA_RIGHTS_HOLDER = "Ben1991"
 ROOT = Path(__file__).resolve().parents[1]
 VERSION_RE = re.compile(r"(?m)^Version\s+(\d+\.\d+)\b")
 COAUTHOR_RE = re.compile(r"(?im)^Co-authored-by:\s*[^<>]*<([^<>]+)>\s*$")
@@ -140,7 +141,12 @@ def missing_acceptances(
         if acceptance_text(version, claimed_login) in body:
             accepted.add(account_key)
 
-    return [login for key, login in contributors.items() if key not in accepted]
+    rights_holder = CLA_RIGHTS_HOLDER.casefold()
+    return [
+        login
+        for key, login in contributors.items()
+        if key != rights_holder and key not in accepted
+    ]
 
 
 def github_api_json(path: str, token: str) -> Any:
@@ -240,9 +246,13 @@ def main() -> int:
         )
         return 1
 
+    required_contributors = sum(
+        login.casefold() != CLA_RIGHTS_HOLDER.casefold()
+        for login in contributors.values()
+    )
     print(
-        f"All {len(contributors)} pull request contributor(s) accepted "
-        f"CLA v{version} from their own account."
+        f"CLA check passed for {required_contributors} non-owner contributor(s). "
+        f"@{CLA_RIGHTS_HOLDER} is exempt as the rights holder."
     )
     return 0
 

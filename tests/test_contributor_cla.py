@@ -96,6 +96,12 @@ class ContributorCLATest(unittest.TestCase):
 
         self.assertEqual(missing_acceptances(contributors, comments, "1.0"), ["Alice"])
 
+    def test_rights_holder_needs_no_acceptance_but_other_authors_do(self) -> None:
+        contributors = {"ben1991": "Ben1991", "alice": "Alice"}
+
+        self.assertEqual(missing_acceptances(contributors, [], "1.0"), ["Alice"])
+        self.assertEqual(missing_acceptances({"ben1991": "Ben1991"}, [], "1.0"), [])
+
     def test_maps_github_noreply_addresses_only(self) -> None:
         self.assertEqual(
             github_username_from_email("123+octocat@users.noreply.github.com"),

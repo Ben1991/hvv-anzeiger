@@ -55,8 +55,8 @@ Beispiel ergänzen. Andernfalls „Nicht erforderlich“. -->
 <!-- Worauf sollen Reviewer besonders achten? -->
 
 CLA für urheberrechtlich geschützte Beiträge:
-- [ ] Jede beitragende Person hat CLA.md Version 1.0 angenommen und im Kommentar ausdrücklich auch ihre Beiträge in diesem PR sowie spätere Updates eingeschlossen.
-- [ ] Annahme aller Co-Autoren vom jeweils eigenen GitHub-Konto geprüft; bei Issue-/Featurewunsch-PRs ohne schützbares Werk: nicht zutreffend.
+- [ ] Jede beitragende Person außer dem Rechteinhaber `Ben1991` hat CLA.md Version 1.0 angenommen und im Kommentar ausdrücklich auch ihre Beiträge in diesem PR sowie spätere Updates eingeschlossen.
+- [ ] Annahme aller beitragenden Co-Autoren vom jeweils eigenen GitHub-Konto geprüft; `Ben1991` ist nur für eigene Beiträge ausgenommen. Bei Issue-/Featurewunsch-PRs ohne schützbares Werk: nicht zutreffend.
 
 ---
 

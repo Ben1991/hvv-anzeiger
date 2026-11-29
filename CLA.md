@@ -35,6 +35,12 @@ required for later contributions.
 
 ## Copyright and license grant
 
+This grant is for contributors other than Ben1991, the Project's original author
+and commercial rights holder. Ben1991 retains the rights in his own work and
+does not need to grant those rights to himself. CI therefore exempts his own
+contributions from the acceptance requirement; this does not exempt any other
+author or co-author in the same pull request.
+
 You retain the copyright and all other rights in your contribution. You may
 reuse it, including under other licenses. You grant Ben1991 (Benjamin Maier) a
 non-exclusive, worldwide, perpetual, irrevocable, royalty-free, fully paid-up

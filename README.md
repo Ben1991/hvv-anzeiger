@@ -131,7 +131,9 @@ Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der
   spätere Updates dieses PRs. Die CLA räumt `Ben1991` eine nicht ausschließliche
   Lizenz ein, die auch kommerzielle Nutzung und Unterlizenzierung erlaubt.
   Frühere Beiträge außerhalb dieses PRs werden nicht rückwirkend erfasst; sie
-  benötigen eine gesonderte ausdrückliche Vereinbarung.
+  benötigen eine gesonderte ausdrückliche Vereinbarung. `Ben1991` muss für
+  eigene Beiträge keine Rechte an sich selbst übertragen; der CI-Check verlangt
+  die Zustimmung nur von anderen Mitwirkenden.
 
 Bei Interesse an einer kommerziellen Lizenz kontaktiere mich bitte direkt über
 GitHub.
