@@ -192,11 +192,11 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("eigene Zugangsdaten zur Geofox-GTI-Schnittstelle", readme)
         self.assertIn("ein Anspruch auf Zugang besteht jedoch nicht", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
-        version_file = ROOT / "hvv_display" / "VERSION"
+        version_file = ROOT / "esphome" / "VERSION"
         self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.1")
         self.assertIn('dynamic = ["version"]', project)
         self.assertIn(
-            'version = {file = ["hvv_display/VERSION"]}',
+            'version = {file = ["esphome/VERSION"]}',
             project,
         )
         firmware_page = (
