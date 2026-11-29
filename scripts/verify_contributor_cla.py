@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 from http.client import HTTPSConnection
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,8 @@ from urllib.parse import quote
 
 API_ROOT = "https://api.github.com"
 CLA_RIGHTS_HOLDER = "Ben1991"
+DEPENDABOT_LOGIN = "dependabot[bot]"
+MAX_PULL_REQUEST_COMMITS = 250
 ROOT = Path(__file__).resolve().parents[1]
 VERSION_RE = re.compile(r"(?m)^Version\s+(\d+\.\d+)\b")
 COAUTHOR_RE = re.compile(r"(?im)^Co-authored-by:\s*[^<>]*<([^<>]+)>\s*$")
@@ -36,6 +39,7 @@ REQUIRED_CLA_TEXT = (
     "commercial use",
     "grant sublicenses",
     "including for my copyrightable contributions in this pull request",
+    "does not need to grant those rights to himself",
 )
 
 
@@ -113,6 +117,48 @@ def collect_contributors(
     return contributors, problems
 
 
+def verify_commit_count(expected: object, actual: int) -> None:
+    """Fail closed when GitHub's capped PR commit endpoint may omit authors."""
+    if not isinstance(expected, int) or isinstance(expected, bool):
+        raise ValueError(
+            "GitHub did not provide the pull request's total commit count."
+        )
+    if expected > MAX_PULL_REQUEST_COMMITS or actual > MAX_PULL_REQUEST_COMMITS:
+        raise ValueError(
+            f"PR has {expected} commits; GitHub's PR commit API is capped at "
+            f"{MAX_PULL_REQUEST_COMMITS}. Split the PR so every author can be checked."
+        )
+    if expected != actual:
+        raise ValueError(
+            f"GitHub reports {expected} PR commits but returned {actual}; "
+            "cannot verify every contributor."
+        )
+
+
+def is_verified_dependabot_update(
+    pull_request: dict[str, Any], commits: list[dict[str, Any]]
+) -> bool:
+    """Recognize only bot-authored Dependabot branch PRs without human co-authors."""
+    author = pull_request.get("user") or {}
+    head = pull_request.get("head") or {}
+    if (
+        str(author.get("login", "")).casefold() != DEPENDABOT_LOGIN.casefold()
+        or author.get("type") != "Bot"
+        or not str(head.get("ref", "")).startswith("dependabot/")
+        or not commits
+    ):
+        return False
+
+    for item in commits:
+        commit_author = item.get("author") or {}
+        message = str(item.get("commit", {}).get("message", ""))
+        if str(
+            commit_author.get("login", "")
+        ).casefold() != DEPENDABOT_LOGIN.casefold() or COAUTHOR_RE.search(message):
+            return False
+    return True
+
+
 def acceptance_text(version: str, username: str) -> str:
     """Canonical statement contributors must post on the pull request."""
     return (
@@ -123,38 +169,52 @@ def acceptance_text(version: str, username: str) -> str:
     ).casefold()
 
 
-def missing_acceptances(
-    contributors: dict[str, str], comments: list[dict[str, Any]], version: str
-) -> list[str]:
-    """Return contributors without their own valid, current-PR acceptance comment."""
-    accepted: set[str] = set()
-    for comment in comments:
-        commenter = comment.get("user", {}).get("login")
-        body = normalize_comment(str(comment.get("body", "")))
-        account_match = re.search(r"my github account is @([a-z0-9-]+)", body)
-        if not isinstance(commenter, str) or account_match is None:
-            continue
-        claimed_login = account_match.group(1)
-        account_key = claimed_login.casefold()
-        if account_key not in contributors or commenter.casefold() != account_key:
-            continue
-        if acceptance_text(version, claimed_login) in body:
-            accepted.add(account_key)
+def valid_acceptance_comment(
+    comment: dict[str, Any], contributors: dict[str, str], version: str
+) -> str | None:
+    """Return the contributor login only for their own exact current-PR assent."""
+    commenter = (comment.get("user") or {}).get("login")
+    body = normalize_comment(str(comment.get("body", "")))
+    account_match = re.search(r"my github account is @([a-z0-9-]+)", body)
+    if not isinstance(commenter, str) or account_match is None:
+        return None
+    claimed_login = account_match.group(1)
+    account_key = claimed_login.casefold()
+    if account_key not in contributors or commenter.casefold() != account_key:
+        return None
+    if acceptance_text(version, claimed_login) not in body:
+        return None
+    return contributors[account_key]
 
-    rights_holder = CLA_RIGHTS_HOLDER.casefold()
+
+def missing_acceptances(
+    contributors: dict[str, str],
+    comments: list[dict[str, Any]],
+    version: str,
+    exempt_logins: set[str] | None = None,
+) -> list[str]:
+    """Return unaccepted contributors, excluding only named project/bot identities."""
+    accepted = {
+        valid_login.casefold()
+        for comment in comments
+        if (valid_login := valid_acceptance_comment(comment, contributors, version))
+    }
+    exempted = {CLA_RIGHTS_HOLDER.casefold()}
+    if exempt_logins:
+        exempted.update(login.casefold() for login in exempt_logins)
     return [
         login
         for key, login in contributors.items()
-        if key != rights_holder and key not in accepted
+        if key not in exempted and key not in accepted
     ]
 
 
-def github_api_json(path: str, token: str) -> Any:
-    """Fetch one GitHub REST API page with the read-only workflow token."""
+def github_api_json(path: str, token: str, method: str = "GET") -> Any:
+    """Call GitHub REST API with the least-privileged workflow token."""
     connection = HTTPSConnection("api.github.com", timeout=20)
     try:
         connection.request(
-            "GET",
+            method,
             path,
             headers={
                 "Accept": "application/vnd.github+json",
@@ -164,11 +224,12 @@ def github_api_json(path: str, token: str) -> Any:
             },
         )
         response = connection.getresponse()
-        if response.status != 200:
+        if response.status not in (200, 201, 202, 204):
             raise RuntimeError(
                 f"GitHub API request failed with HTTP {response.status}."
             )
-        return json.loads(response.read().decode("utf-8"))
+        response_body = response.read().decode("utf-8")
+        return json.loads(response_body) if response_body else {}
     finally:
         connection.close()
 
@@ -215,11 +276,18 @@ def main() -> int:
             raise ValueError("Event payload does not match the pull request number.")
         repo_path = quote(repository, safe="/")
         pr_path = f"/repos/{repo_path}/pulls/{number}"
+        pull_request = github_api_json(pr_path, token)
         commits = github_api_pages(f"{pr_path}/commits", token)
+        verify_commit_count(pull_request.get("commits"), len(commits))
         comments = github_api_pages(
             f"/repos/{repo_path}/issues/{number}/comments", token
         )
         contributors, identity_problems = collect_contributors(pull_request, commits)
+        bot_exemptions = (
+            {DEPENDABOT_LOGIN}
+            if is_verified_dependabot_update(pull_request, commits)
+            else set()
+        )
         version = current_cla_version((ROOT / "CLA.md").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, ValueError, RuntimeError) as error:
         print(f"CLA verification could not complete: {error}", file=sys.stderr)
@@ -234,7 +302,9 @@ def main() -> int:
         )
         return 1
 
-    missing = missing_acceptances(contributors, comments, version)
+    missing = missing_acceptances(
+        contributors, comments, version, exempt_logins=bot_exemptions
+    )
     if missing:
         print(
             f"Missing valid CLA v{version} acceptance for: "
@@ -246,9 +316,12 @@ def main() -> int:
         )
         return 1
 
+    exempted = {
+        CLA_RIGHTS_HOLDER.casefold(),
+        *(name.casefold() for name in bot_exemptions),
+    }
     required_contributors = sum(
-        login.casefold() != CLA_RIGHTS_HOLDER.casefold()
-        for login in contributors.values()
+        login.casefold() not in exempted for login in contributors.values()
     )
     print(
         f"CLA check passed for {required_contributors} non-owner contributor(s). "
@@ -257,5 +330,118 @@ def main() -> int:
     return 0
 
 
+def latest_ci_run_for_sha(runs: dict[str, Any], head_sha: str) -> dict[str, Any] | None:
+    """Select the newest CI workflow run for exactly the PR head commit."""
+    matching = [
+        run
+        for run in runs.get("workflow_runs", [])
+        if run.get("event") == "pull_request" and run.get("head_sha") == head_sha
+    ]
+    return max(matching, key=lambda run: str(run.get("created_at", "")), default=None)
+
+
+def recheck_after_comment() -> int:
+    """Re-run failed CI jobs after all current-PR CLA acceptances are present."""
+    token = os.environ.get("GITHUB_TOKEN", "")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    event_path = os.environ.get("GITHUB_EVENT_PATH", "")
+    if not token or not re.fullmatch(r"[^/]+/[^/]+", repository) or not event_path:
+        print(
+            "Required issue-comment workflow environment is missing.", file=sys.stderr
+        )
+        return 2
+
+    try:
+        event = json.loads(Path(event_path).read_text(encoding="utf-8"))
+        issue = event.get("issue") or {}
+        comment = event.get("comment") or {}
+        if not issue.get("pull_request"):
+            print("Comment is not attached to a pull request; no rerun needed.")
+            return 0
+        number = int(issue["number"])
+        repo_path = quote(repository, safe="/")
+        pr_path = f"/repos/{repo_path}/pulls/{number}"
+        pull_request = github_api_json(pr_path, token)
+        if pull_request.get("state") != "open":
+            print("Pull request is no longer open; no rerun needed.")
+            return 0
+        commits = github_api_pages(f"{pr_path}/commits", token)
+        verify_commit_count(pull_request.get("commits"), len(commits))
+        contributors, identity_problems = collect_contributors(pull_request, commits)
+        if identity_problems:
+            raise ValueError(
+                "Cannot verify every commit author; fix the PR author metadata first."
+            )
+        version = current_cla_version((ROOT / "CLA.md").read_text(encoding="utf-8"))
+        comments = github_api_pages(
+            f"/repos/{repo_path}/issues/{number}/comments", token
+        )
+        bot_exemptions = (
+            {DEPENDABOT_LOGIN}
+            if is_verified_dependabot_update(pull_request, commits)
+            else set()
+        )
+        accepted_login = valid_acceptance_comment(comment, contributors, version)
+        if (
+            accepted_login is None
+            or accepted_login.casefold() == CLA_RIGHTS_HOLDER.casefold()
+        ):
+            print("Comment is not a new valid contributor acceptance; no rerun needed.")
+            return 0
+        missing = missing_acceptances(
+            contributors, comments, version, exempt_logins=bot_exemptions
+        )
+        if missing:
+            print(
+                "Not rerunning yet; waiting for valid acceptance from: "
+                + ", ".join(f"@{login}" for login in missing)
+            )
+            return 0
+
+        head_sha = str(pull_request.get("head", {}).get("sha", ""))
+        if not head_sha:
+            raise ValueError("GitHub did not provide the pull request head SHA.")
+        runs_path = (
+            f"/repos/{repo_path}/actions/workflows/ci.yml/runs"
+            f"?head_sha={head_sha}&event=pull_request&per_page=100"
+        )
+        runs_data = github_api_json(runs_path, token)
+        run = latest_ci_run_for_sha(runs_data, head_sha)
+        if run is None:
+            raise ValueError("No CI run was found for the current pull request head.")
+        for _ in range(40):
+            if run.get("status") == "completed":
+                break
+            time.sleep(15)
+            runs_data = github_api_json(runs_path, token)
+            run = latest_ci_run_for_sha(runs_data, head_sha)
+            if run is None:
+                raise ValueError(
+                    "The current-head CI run disappeared before completion."
+                )
+        if run.get("status") != "completed":
+            raise ValueError(
+                "The current-head CI run did not finish within ten minutes."
+            )
+        if run.get("conclusion") == "success":
+            print("Current-head CI already passed; no rerun needed.")
+            return 0
+        run_id = run.get("id")
+        if not isinstance(run_id, int):
+            raise ValueError("GitHub did not provide a CI run ID to rerun.")
+        github_api_json(
+            f"/repos/{repo_path}/actions/runs/{run_id}/rerun-failed-jobs",
+            token,
+            method="POST",
+        )
+        print(f"Queued failed CI jobs for rerun on PR head {head_sha[:12]}.")
+        return 0
+    except (OSError, json.JSONDecodeError, KeyError, ValueError, RuntimeError) as error:
+        print(f"CLA comment recheck could not complete: {error}", file=sys.stderr)
+        return 1
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--recheck-comment"]:
+        raise SystemExit(recheck_after_comment())
     raise SystemExit(main())

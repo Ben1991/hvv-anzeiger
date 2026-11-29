@@ -1,0 +1,26 @@
+name: Recheck CLA after acceptance
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  actions: write
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  recheck:
+    if: >-
+      github.event.issue.pull_request &&
+      contains(github.event.comment.body, 'I have read and agree to CLA.md version ')
+    name: Re-run failed PR checks after CLA acceptance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out trusted default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Validate CLA comment and rerun failed CI jobs for this PR head
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/verify_contributor_cla.py --recheck-comment

@@ -64,8 +64,13 @@ Mitwirkende müssen zustimmen, auch wenn `Ben1991` den PR eröffnet hat. Der
 CI-Schritt prüft die CLA-Version, den Wortlaut, den GitHub-Account und alle
 erkennbaren Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet werden
 können, müssen Commit-E-Mail-Adressen mit GitHub verknüpft sein; für Co-Autor-
-Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Maintainer prüfen alle
-Annahmen vor dem Merge.
+Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Verifizierte Dependabot-
+PRs von `dependabot[bot]` auf einem `dependabot/`-Branch ohne menschliche Co-
+Autoren sind von der persönlichen Annahme ausgenommen. Sobald alle erforderlichen
+Annahmen im PR stehen, stößt eine separate GitHub-Actions-Workflow-Datei die
+erneute Prüfung fehlgeschlagener CI-Jobs für denselben PR-Commit automatisch an.
+Maintainer prüfen alle Annahmen vor dem Merge. PRs mit mehr als 250 Commits
+müssen zur vollständigen Autorenprüfung aufgeteilt werden.
 
 ## Lokale Prüfung
 

@@ -11,10 +11,14 @@ import unittest
 from pathlib import Path
 
 from scripts.verify_contributor_cla import (
+    DEPENDABOT_LOGIN,
     collect_contributors,
     current_cla_version,
     github_username_from_email,
+    is_verified_dependabot_update,
+    latest_ci_run_for_sha,
     missing_acceptances,
+    verify_commit_count,
 )
 
 
@@ -101,6 +105,77 @@ class ContributorCLATest(unittest.TestCase):
 
         self.assertEqual(missing_acceptances(contributors, [], "1.0"), ["Alice"])
         self.assertEqual(missing_acceptances({"ben1991": "Ben1991"}, [], "1.0"), [])
+
+    def test_dependabot_exemption_requires_verified_bot_pr_and_bot_only_commits(
+        self,
+    ) -> None:
+        pull_request = {
+            "user": {"login": DEPENDABOT_LOGIN, "type": "Bot"},
+            "head": {"ref": "dependabot/pip/sample"},
+        }
+        commits = [
+            {
+                "author": {"login": DEPENDABOT_LOGIN},
+                "commit": {"message": "Bump sample"},
+            }
+        ]
+
+        self.assertTrue(is_verified_dependabot_update(pull_request, commits))
+        human_commit = [
+            {
+                "author": {"login": "alice"},
+                "commit": {"message": "Bump sample"},
+            }
+        ]
+        self.assertFalse(is_verified_dependabot_update(pull_request, human_commit))
+        self.assertFalse(
+            is_verified_dependabot_update(
+                {**pull_request, "head": {"ref": "feature/update"}}, commits
+            )
+        )
+
+    def test_dependabot_exemption_does_not_exempt_human_contributors(self) -> None:
+        contributors = {"dependabot[bot]": "dependabot[bot]", "alice": "Alice"}
+
+        self.assertEqual(
+            missing_acceptances(
+                contributors, [], "1.0", exempt_logins={DEPENDABOT_LOGIN}
+            ),
+            ["Alice"],
+        )
+
+    def test_commit_list_must_be_complete_and_under_api_cap(self) -> None:
+        verify_commit_count(3, 3)
+        with self.assertRaisesRegex(ValueError, "reports 4 PR commits"):
+            verify_commit_count(4, 3)
+        with self.assertRaisesRegex(ValueError, "capped at 250"):
+            verify_commit_count(251, 250)
+
+    def test_latest_ci_run_matches_exact_pr_head(self) -> None:
+        runs = {
+            "workflow_runs": [
+                {
+                    "id": 1,
+                    "event": "pull_request",
+                    "head_sha": "old",
+                    "created_at": "2026-01-01",
+                },
+                {
+                    "id": 2,
+                    "event": "pull_request",
+                    "head_sha": "head",
+                    "created_at": "2026-01-02",
+                },
+                {
+                    "id": 3,
+                    "event": "push",
+                    "head_sha": "head",
+                    "created_at": "2026-01-03",
+                },
+            ]
+        }
+        self.assertEqual(latest_ci_run_for_sha(runs, "head")["id"], 2)
+        self.assertIsNone(latest_ci_run_for_sha(runs, "missing"))
 
     def test_maps_github_noreply_addresses_only(self) -> None:
         self.assertEqual(

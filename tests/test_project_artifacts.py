@@ -188,6 +188,9 @@ class ProjectArtifactTest(unittest.TestCase):
         ci_workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
             encoding="utf-8"
         )
+        cla_recheck_workflow = (
+            ROOT / ".github" / "workflows" / "cla-comment-recheck.yml"
+        ).read_text(encoding="utf-8")
         cla_checker = (ROOT / "scripts" / "verify_contributor_cla.py").read_text(
             encoding="utf-8"
         )
@@ -219,6 +222,12 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("missing_acceptances", cla_checker)
         self.assertIn("github_username_from_email", cla_checker)
         self.assertIn('CLA_RIGHTS_HOLDER = "Ben1991"', cla_checker)
+        self.assertIn("verify_commit_count", cla_checker)
+        self.assertIn("is_verified_dependabot_update", cla_checker)
+        self.assertIn("latest_ci_run_for_sha", cla_checker)
+        self.assertIn("issue_comment:", cla_recheck_workflow)
+        self.assertIn("actions: write", cla_recheck_workflow)
+        self.assertIn("--recheck-comment", cla_recheck_workflow)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(
