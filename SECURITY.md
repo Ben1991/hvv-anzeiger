@@ -14,12 +14,13 @@
 | `V2.5.0` (veröffentlicht am 14. November 2026) | Ja |
 | `V2.6.0` (veröffentlicht am 14. November 2026) | Ja |
 | `V2.7.0` (veröffentlicht am 17. November 2026) | Ja |
+| `V3.1.0` (veröffentlicht am 29. November 2026) | Ja |
 | `V3.0.1` (veröffentlicht am 20. November 2026) | Ja |
 | `V3.0.0` | Ja |
 | `main` (Entwicklungsstand) | Ja, sofern nicht anders angegeben |
 
 Die aktuelle Veröffentlichung ist
-[`V3.0.1`](https://github.com/Ben1991/hvv-anzeiger/releases/tag/V3.0.1).
+[`V3.1.0`](https://github.com/Ben1991/hvv-anzeiger/releases/tag/V3.1.0).
 V1 bleibt als nicht mehr unterstützte Veröffentlichung dokumentiert.
 Sicherheitskorrekturen werden für die in der Tabelle unterstützten Versionen und
 den aktuellen Stand von `main` bereitgestellt, soweit die jeweilige Korrektur auf
@@ -37,6 +38,13 @@ HVV-Integration und das REST-Paket für Home Assistant.
   mit Authentifizierung und TLS. Home Assistant prüft das Zertifikat des Backends.
 - Das eigenständige CYD ruft Geofox per HTTPS mit Zertifikatsprüfung ab. Die
   lokale ESPHome-API und OTA-Updates verwenden die konfigurierte Verschlüsselung.
+- Die lokale CYD-Konfigurationsseite nutzt HTTP Basic Auth. Ohne eigenes
+  Webpasswort gilt das bekannte gemeinsame Standardpasswort `hvv-anzeiger`;
+  ändere es und verwende die Seite nur in einem vertrauenswürdigen privaten
+  WLAN. HTTP verschlüsselt weder Anmeldung noch Inhalte. Gastnetz-Weiterleitung,
+  Portfreigaben und Tunnel sind ungeeignet. Das konfigurierte Webpasswort ist
+  Bestandteil des Firmware-Images; schütze das Gerät und Firmware-Dateien vor
+  unbefugtem Zugriff.
 - Geofox- und WLAN-Zugangsdaten, API-Schlüssel und TLS-Privatschlüssel gehören
   ausschließlich in die dafür vorgesehenen lokalen Dateien. Fehler, durch die
   Geheimnisse offengelegt oder Authentifizierung, TLS-Prüfung oder

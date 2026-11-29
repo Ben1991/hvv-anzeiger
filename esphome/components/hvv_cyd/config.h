@@ -8,6 +8,7 @@ namespace esphome::hvv_cyd {
 constexpr size_t MAX_CONFIG = 6144;
 constexpr size_t MAX_STATIONS = 4;
 constexpr size_t MAX_ROUTES = 8;
+inline constexpr char DEFAULT_WEB_PASSWORD[] = "hvv-anzeiger";
 
 // Labels use the characters available in the local display font.
 inline bool valid_label(const std::string &text) {

@@ -7,12 +7,19 @@ from esphome.components import esp32, time
 
 DEPENDENCIES = ["esp32", "wifi", "json"]
 Cyd = cg.esphome_ns.namespace("hvv_cyd").class_("Cyd", cg.Component)
+DEFAULT_WEB_PASSWORD = "hvv-anzeiger"
 
 
 def web_password(value):
     value = cv.string_strict(value)
-    if value and not (16 <= len(value) <= 64 and value.isascii() and value.isalnum()):
-        raise cv.Invalid("Use 16–64 ASCII letters or digits for the CYD web password")
+    if not value:
+        return DEFAULT_WEB_PASSWORD
+    if value == DEFAULT_WEB_PASSWORD:
+        return value
+    if value and not (
+        12 <= len(value) <= 64 and value.isascii() and value.isprintable()
+    ):
+        raise cv.Invalid("Use 12–64 printable ASCII characters for the CYD web password")
     return value
 
 
@@ -21,7 +28,7 @@ CONFIG_SCHEMA = cv.Schema(
         cv.GenerateID(): cv.declare_id(Cyd),
         cv.Required("clock"): cv.use_id(time.RealTimeClock),
         cv.Required("defaults"): cv.string_strict,
-        cv.Optional("web_password", default=""): cv.sensitive(web_password),
+        cv.Optional("web_password", default=DEFAULT_WEB_PASSWORD): cv.sensitive(web_password),
     }
 ).extend(cv.COMPONENT_SCHEMA)
 
