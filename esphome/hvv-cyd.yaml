@@ -1,5 +1,5 @@
 # ESP32-2432S028 dual-USB CYD, 2.8-inch 240x320 ILI9342 display. This profile
-# requests Geofox directly; no Pi backend, web interface, or Home Assistant is required.
+# requests Geofox directly; no Pi backend or Home Assistant is required.
 substitutions:
   name: hvv-cyd
   friendly_name: HVV-Anzeiger

@@ -1,12 +1,42 @@
 # Haltestellen für ESP32/CYD ändern
 
-Das Profil `hvv-cyd` ist ein eigenständiges System: Das CYD fragt Geofox direkt
-ab, filtert die fest eingetragenen Haltestellen und zeigt die Abfahrten an.
-Es braucht dafür weder einen Raspberry Pi noch Python-Backend, Weboberfläche
-oder Home Assistant. Änderungen an den Haltestellen werden in der lokalen
-ESPHome-Profilkopie gespeichert und mit einer neuen Firmware übernommen.
+Das eigenständige Profil `hvv-cyd` fragt Geofox direkt ab. Du kannst
+Haltestellen und Routen im Heimnetz am Smartphone oder Computer bearbeiten.
 
-## Eine Haltestelle eintragen
+## Im Browser konfigurieren
+
+1. Lege in deiner privaten Datei `esphome/secrets.yaml` einen neuen Eintrag
+   `cyd_web_password` mit einem eigenen zufälligen Passwort aus 16 bis 64
+   Buchstaben (A–Z, a–z) und Ziffern an. Verwende dieses Passwort nur für das CYD.
+2. Füge unter `substitutions:` in `esphome/hvv-cyd.local.yaml` die Zeile
+   `  hvv_cyd_web_password: !secret cyd_web_password` ein. Bau und übertrage
+   die Firmware einmalig. Ohne diese Einstellung bleibt der Webzugang aus.
+3. Öffne im selben WLAN-Netz `http://hvv-cyd.local:8080` oder verwende die
+   lokale IPv4-Adresse mit Port `8080`. Der Benutzername lautet `cyd`.
+   Gib dein neu angelegtes Webpasswort ein.
+4. Suche eine Haltestelle nach Namen und wähle den passenden Ort aus den
+   Treffern. Ein Kürzel aus bis zu drei Buchstaben oder Ziffern ist optional.
+   Lade die verfügbaren Linien und wähle für jede Route eine Linie und eine
+   Richtung oder Zielstation. Eine Zielstation filtert Fahrten, die über den
+   ausgewählten Halt führen. Die Vorschläge für Linien und Richtungen liefert
+   Geofox anhand des aktuellen Fahrplans.
+5. Klicke auf **Speichern**. Warte auf **Gespeichert** und prüfe die Verbindung
+   auf dem Display. Bis zu vier Haltestellen mit jeweils bis zu acht Routen
+   sind möglich. Die Auswahl bleibt nach einem Neustart erhalten.
+
+Der Webzugang verwendet HTTP mit Passwort im privaten IPv4-Subnetz des CYD.
+Verwende ihn in einem vertrauenswürdigen WLAN ohne Portweiterleitung. IPv6-
+Verbindungen zur Einstellungsseite werden abgewiesen. Die Verbindung zwischen
+CYD und Geofox verwendet HTTPS mit Zertifikatsprüfung.
+
+Ein bisheriges YAML-Profil wird beim ersten Öffnen als Ausgangspunkt angezeigt.
+Wähle die Linien und Filter aus Geofox neu aus, bevor du zum ersten Mal
+speicherst. Um wieder ausschließlich `hvv_stations_json` zu verwenden, entferne
+die Einstellung `hvv_cyd_web_password` und übertrage die Firmware erneut.
+Ein gespeicherter Satz bleibt im Flash erhalten und wird bei erneuter
+Aktivierung der Seite wieder geladen.
+
+## Eine Haltestelle eintragen (YAML)
 
 Für die erste Einrichtung kannst du die mitgelieferten Haltestellen zum Testen
 verwenden. Für eine eigene Haltestelle brauchst du ihre Geofox-Kennung. Das ist
@@ -43,7 +73,7 @@ Das Setup erzeugt `esphome/hvv-cyd.local.yaml`. Diese Datei wird von Git
 ignoriert und bleibt bei Updates erhalten. Darin liegt `hvv_stations_json` als
 JSON-Array. Die Firmware kann höchstens vier Haltestellen und fünf Abfahrten
 anzeigen. Eine Haltestelle benötigt einen verifizierten Geofox-Schlüssel wie
-`Master:82015`; die Firmware kann keine Haltestellensuche über Namen ausführen.
+`Master:82015`, den du im YAML-Profil direkt einträgst.
 Linien- und Zielfilter stehen unter `routes`. Eine leere `routes`-Liste zeigt
 alle Geofox-Abfahrten dieser Haltestelle. Das `label` ist das ein- bis
 dreibuchstabige Kürzel auf dem Display.

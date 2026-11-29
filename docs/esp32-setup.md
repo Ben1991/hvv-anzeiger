@@ -246,7 +246,7 @@ diese Werte nicht. Das Profil `hvv-cyd` fragt Geofox direkt ab und hält seine
 Geofox-Zugangsdaten lokal.
 
 Im ESPHome Device Builder kopierst du den kompletten Ordner `esphome/` in den
-Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/` und `fonts/`.
+Konfigurationsordner, einschließlich `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/`, `components/` und `fonts/`.
 Der Header muss neben den Profil-YAML-Dateien liegen. Geheime Werte aus
 `secrets.example.yaml` in eine eigene `secrets.yaml` übernehmen; vorhandene
 Geheimnisse zusammenführen statt überschreiben. Das Format der Zugangsdaten vorab mit `python scripts/check_cyd_secrets.py <Pfad-zur-Profil-YAML>` aus einer ESPHome-Umgebung prüfen. Anschließend über den Builder per USB installieren.
@@ -316,6 +316,11 @@ Warnungen bei veralteten oder abgelaufenen Daten bleiben erhalten.
 
 ## Laufendes CYD konfigurieren
 
+[Haltestellen und Routen im Browser bearbeiten](esp32-stations.md#im-browser-konfigurieren).
+Die erste Aktivierung erfordert ein Firmware-Update.
+
+Für Hardware, Zugangsdaten oder die Konfiguration über YAML:
+
 1. Sichere `esphome/hvv-cyd.local.yaml` und `esphome/secrets.yaml` privat.
 2. Ändere [Haltestellen, Linien und Richtungen](esp32-stations.md) in
    `esphome/hvv-cyd.local.yaml` unter `hvv_stations_json`. Dort kannst du auch
@@ -332,7 +337,7 @@ Warnungen bei veralteten oder abgelaufenen Daten bleiben erhalten.
 
 ### ESPHome Device Builder
 
-Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/` und `fonts/` aus dem aktualisierten
+Im Device Builder `hvv_board.h`, `hvv_geofox.h`, `boards/`, `packages/`, `components/` und `fonts/` aus dem aktualisierten
 Repository übernehmen. Eigene Haupt-YAML, `secrets.yaml`, Gerätename, GPIOs und
 API-Schlüssel erhalten. Versionshinweise auf Änderungen am Beispielprofil prüfen.
 Das Profil validieren und über **Installieren → Drahtlos** neu bauen und übertragen.
