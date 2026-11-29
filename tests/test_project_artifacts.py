@@ -8,9 +8,12 @@
 
 import json
 import os
+import runpy
 import stat
 import unittest
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -18,6 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ProjectArtifactTest(unittest.TestCase):
+    def test_runtime_version_falls_back_to_shared_version_file(self) -> None:
+        with patch(
+            "importlib.metadata.version",
+            side_effect=PackageNotFoundError("hvv-anzeiger"),
+        ):
+            package = runpy.run_path(str(ROOT / "hvv_display" / "__init__.py"))
+
+        self.assertEqual(package["__version__"], "3.1.1")
+
     def test_cyd_profile_matches_supplied_2_8_inch_board(self) -> None:
         profile = (ROOT / "esphome" / "hvv-cyd.yaml").read_text(encoding="utf-8")
         ha_profile = (ROOT / "esphome" / "hvv-cyd-ha.yaml").read_text(encoding="utf-8")
