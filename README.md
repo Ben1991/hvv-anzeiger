@@ -672,6 +672,10 @@ Die Einrichtung ist in der [ESP32-Anleitung](docs/esp32-setup.md) beschrieben.
 
 ![HVV-Abfahrtsanzeige auf einem ESP32-Display im schwarzen 3D-gedruckten Gehäuse](docs/esp32-practice-example.jpg)
 
+Eine passende 3D-gedruckte Hülle für den ESP32 kann in deiner Wunschfarbe bei
+[3DprintsByBen auf Etsy](https://3dprintsbybenstudio.etsy.com) oder per Nachricht
+an den Repository-Owner bestellt werden.
+
 > Dieses Repository ist ein unabhängiges Open-Source-Projekt. Es ist kein
 > offizielles Produkt von hvv, HOCHBAHN oder Geofox.
 
