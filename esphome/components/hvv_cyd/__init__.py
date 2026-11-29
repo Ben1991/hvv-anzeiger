@@ -6,6 +6,8 @@
 # See LICENSE and README.md for full details.
 
 """ESPHome component for the standalone CYD's Geofox client and settings."""
+from pathlib import Path
+
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome.const import CONF_ID
@@ -15,6 +17,8 @@ from esphome.components import esp32, time
 DEPENDENCIES = ["esp32", "wifi", "json"]
 Cyd = cg.esphome_ns.namespace("hvv_cyd").class_("Cyd", cg.Component)
 DEFAULT_WEB_PASSWORD = "hvv-anzeiger"  # noqa: S105 - documented initial password
+VERSION_FILE = Path(__file__).resolve().parents[3] / "hvv_display" / "VERSION"
+APP_VERSION = VERSION_FILE.read_text(encoding="ascii").strip()
 
 
 def web_password(value):
@@ -51,5 +55,6 @@ async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
     cg.add(var.set_clock(await cg.get_variable(config["clock"])))
+    cg.add(var.set_version(APP_VERSION))
     cg.add(var.set_defaults(config["defaults"]))
     cg.add(var.set_web_password(config["web_password"]))
