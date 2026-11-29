@@ -230,6 +230,7 @@ sudo cp -R \
   "$SOURCE_DIR/docs" \
   "$SOURCE_DIR/tests" \
   "$STAGING_DIR/"
+sudo install -D -m 0644 "$SOURCE_DIR/esphome/VERSION" "$STAGING_DIR/esphome/VERSION"
 sudo install -m 0644 \
   "$SOURCE_DIR/.gitignore" \
   "$SOURCE_DIR/README.md" \
