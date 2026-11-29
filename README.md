@@ -116,8 +116,9 @@ Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der
 **Commons Clause (v1.0)** (*Source Available*).
 
 * **Privat & DIY (erlaubt):** Du darfst den Code kostenlos herunterladen, für
-  dich anpassen, auf deinen eigenen Raspberry Pi spielen und das Projekt für
-  private Zwecke nachbauen sowie mit anderen teilen.
+  dich anpassen und auf einem kompatiblen Gerät (z. B. Raspberry Pi oder
+  ESP32) betreiben. Du darfst das Projekt privat nachbauen und mit anderen
+  teilen.
 * **Kommerzielle Nutzung durch Dritte (verboten):** Ohne ausdrückliche
   schriftliche Genehmigung des Autors ist es untersagt, diese Software oder
   abgeleitete Versionen zu verkaufen, als kostenpflichtigen Dienst anzubieten
