@@ -1,3 +1,10 @@
+// Copyright (c) 2026 Ben1991
+// Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+// Private/DIY use is free. Commercial sale of this software or pre-flashed
+// hardware devices by third parties is strictly prohibited.
+// All commercial rights reserved by the original author (Ben1991).
+// See LICENSE and README.md for full details.
+
 #include "hvv_cyd.h"
 #include "config.h"
 #include "page.h"
@@ -16,6 +23,7 @@
 #include <mbedtls/base64.h>
 #include <nvs.h>
 #include <algorithm>
+#include <cstring>
 
 namespace esphome::hvv_cyd {
 namespace {
@@ -131,6 +139,10 @@ std::string as_single_station(JsonObjectConst station) {
 }  // namespace
 
 void Cyd::start(const std::string &user, const std::string &password) {
+  ESP_LOGI(TAG,
+           "HVV-Anzeiger %s by Ben1991 (https://github.com/Ben1991/hvv-anzeiger) "
+           "- Free for personal use only",
+           version_.c_str());
   // The IDF client's debug output includes outgoing HTTP headers.
   esp_log_level_set("HTTP_CLIENT", ESP_LOG_WARN);
   geofox_user_ = user;
@@ -364,7 +376,7 @@ void Cyd::start_server() {
     return;
   }
   for (const auto &[method, uri] : std::initializer_list<std::pair<httpd_method_t, const char *>>{
-           {HTTP_GET, "/"}, {HTTP_GET, "/config"}, {HTTP_POST, "/config"},
+           {HTTP_GET, "/"}, {HTTP_GET, "/api/info"}, {HTTP_GET, "/config"}, {HTTP_POST, "/config"},
            {HTTP_POST, "/search"}, {HTTP_POST, "/lines"}}) {
     httpd_uri_t handler{};
     handler.uri = uri;
@@ -413,8 +425,29 @@ esp_err_t Cyd::serve(httpd_req_t *request) {
     httpd_resp_set_hdr(request, "Content-Security-Policy",
                        "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
                        "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
-    httpd_resp_send(request, PAGE, sizeof(PAGE) - 1);
+    constexpr char VERSION_MARKER[] = "{{HVV_VERSION}}";
+    const char *version_slot = std::strstr(PAGE, VERSION_MARKER);
+    if (!version_slot) return ESP_FAIL;
+    const size_t prefix_size = static_cast<size_t>(version_slot - PAGE);
+    const char *suffix = version_slot + sizeof(VERSION_MARKER) - 1;
+    const size_t suffix_size = sizeof(PAGE) - 1 - static_cast<size_t>(suffix - PAGE);
+    if (httpd_resp_send_chunk(request, PAGE, prefix_size) != ESP_OK ||
+        httpd_resp_send_chunk(request, version_.data(), version_.size()) != ESP_OK ||
+        httpd_resp_send_chunk(request, suffix, suffix_size) != ESP_OK ||
+        httpd_resp_send_chunk(request, nullptr, 0) != ESP_OK) {
+      return ESP_FAIL;
+    }
     return ESP_FAIL;
+  }
+  if (request->method == HTTP_GET && uri == "/api/info") {
+    JsonDocument out;
+    JsonObject meta = out["meta"].to<JsonObject>();
+    meta["app"] = "HVV-Anzeiger";
+    meta["version"] = version_;
+    meta["author"] = "Ben1991";
+    meta["license"] = "GPLv3 + Commons Clause (Free for personal use only)";
+    meta["repository"] = "https://github.com/Ben1991/hvv-anzeiger";
+    return reply(request, "200 OK", out);
   }
   // A cross-origin write or lookup would require a preflight. This server
   // grants no CORS permissions, including on GET endpoints.

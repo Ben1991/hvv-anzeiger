@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
 from __future__ import annotations
 
 import argparse
@@ -12,6 +19,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from . import __version__
 from .clock import in_night_shutdown
 from .clock import time_is_synchronized as clock_is_synchronized
 from .config import ConfigError, load_config
@@ -156,6 +164,11 @@ def update_board(
 
 
 def run() -> int:
+    LOG.info(
+        "HVV-Anzeiger %s by Ben1991 (https://github.com/Ben1991/hvv-anzeiger) "
+        "- Free for personal use only",
+        __version__,
+    )
     args = _arguments()
     notifier = SystemdNotifier()
     publisher = HealthPublisher(

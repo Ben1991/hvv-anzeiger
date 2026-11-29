@@ -1,8 +1,19 @@
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
+
 import json
 import os
+import runpy
 import stat
 import unittest
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -10,6 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ProjectArtifactTest(unittest.TestCase):
+    def test_runtime_version_falls_back_to_shared_version_file(self) -> None:
+        with patch(
+            "importlib.metadata.version",
+            side_effect=PackageNotFoundError("hvv-anzeiger"),
+        ):
+            package = runpy.run_path(str(ROOT / "hvv_display" / "__init__.py"))
+
+        self.assertEqual(package["__version__"], "3.1.1")
+
     def test_cyd_profile_matches_supplied_2_8_inch_board(self) -> None:
         profile = (ROOT / "esphome" / "hvv-cyd.yaml").read_text(encoding="utf-8")
         ha_profile = (ROOT / "esphome" / "hvv-cyd-ha.yaml").read_text(encoding="utf-8")
@@ -60,7 +80,8 @@ class ProjectArtifactTest(unittest.TestCase):
                 "## Passwort und Datenschutz",
                 "## Wenn etwas nicht klappt",
                 "## Weitere Informationen",
-                "## Lizenz",
+                "## Lizenz & Nutzungsbedingungen",
+                "## Hinweis & Haftungsausschluss (Disclaimer)",
             ],
         )
         self.assertIn(
@@ -162,6 +183,7 @@ class ProjectArtifactTest(unittest.TestCase):
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         codeowners = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
+        project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn("](SECURITY.md)", readme)
         self.assertIn("](CONTRIBUTING.md)", readme)
         self.assertIn("/security/advisories/new", security)
@@ -169,11 +191,47 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("Pull Request", contributing)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
-        self.assertIn("GPL-3.0-only", contributing)
+        self.assertIn(
+            "GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0", contributing
+        )
         self.assertIn("GNU GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3, 29 June 2007", license_text)
-        self.assertIn("[GPL-3.0-only-Lizenz](LICENSE)", readme)
+        self.assertIn("” License Condition v1.0", license_text)
+        self.assertIn("## Lizenz & Nutzungsbedingungen", readme)
+        self.assertIn("Source Available", readme)
+        self.assertIn("Featurewünsche als Issue", readme)
+        self.assertIn("## Hinweis & Haftungsausschluss (Disclaimer)", readme)
+        self.assertIn("eigene Zugangsdaten zur Geofox-GTI-Schnittstelle", readme)
+        self.assertIn("ein Anspruch auf Zugang besteht jedoch nicht", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
+        version_file = ROOT / "esphome" / "VERSION"
+        self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.1")
+        self.assertIn('dynamic = ["version"]', project)
+        self.assertIn(
+            'version = {file = ["esphome/VERSION"]}',
+            project,
+        )
+        firmware_page = (
+            ROOT / "esphome" / "components" / "hvv_cyd" / "page.h"
+        ).read_text(encoding="utf-8")
+        firmware_server = (
+            ROOT / "esphome" / "components" / "hvv_cyd" / "hvv_cyd.cpp"
+        ).read_text(encoding="utf-8")
+        self.assertIn('"/api/info"', firmware_server)
+        self.assertIn('meta["version"] = version_', firmware_server)
+        self.assertIn("httpd_resp_send_chunk", firmware_server)
+        self.assertIn("{{HVV_VERSION}}", firmware_page)
+        self.assertIn('target="_blank" rel="noopener noreferrer"', firmware_page)
+        self.assertIn("Free for personal use only", firmware_page)
+        pi_renderer = (ROOT / "hvv_display" / "render.py").read_text(
+            encoding="utf-8"
+        )
+        cyd_renderer = (ROOT / "esphome" / "hvv_board.h").read_text(
+            encoding="utf-8"
+        )
+        for physical_renderer in (pi_renderer, cyd_renderer):
+            self.assertNotIn("{{HVV_VERSION}}", physical_renderer)
+            self.assertNotIn("Free for personal use only", physical_renderer)
 
     def test_pull_request_template_covers_review_context(self) -> None:
         template = (ROOT / ".github" / "pull_request_template.md").read_text(

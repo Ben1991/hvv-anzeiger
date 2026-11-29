@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
 """Snapshot untrusted runtime data into the installer's private staging tree.
 
 Linux-only: every source component is opened relative to a pinned directory

@@ -1,3 +1,10 @@
+// Copyright (c) 2026 Ben1991
+// Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+// Private/DIY use is free. Commercial sale of this software or pre-flashed
+// hardware devices by third parties is strictly prohibited.
+// All commercial rights reserved by the original author (Ben1991).
+// See LICENSE and README.md for full details.
+
 #pragma once
 
 #include "esphome/core/component.h"
@@ -14,6 +21,7 @@ namespace esphome::hvv_cyd {
 class Cyd : public Component {
  public:
   void set_clock(time::RealTimeClock *clock) { clock_ = clock; }
+  void set_version(const std::string &version) { version_ = version; }
   void set_defaults(const std::string &defaults) { defaults_ = defaults; }
   void set_web_password(const std::string &password) { password_ = password; }
   void start(const std::string &user, const std::string &password);
@@ -39,7 +47,7 @@ class Cyd : public Component {
   void load();
 
   time::RealTimeClock *clock_{};
-  std::string defaults_, password_, authorization_, geofox_user_, geofox_password_;
+  std::string defaults_, version_, password_, authorization_, geofox_user_, geofox_password_;
   std::string stations_, snapshot_;
   std::mutex state_mutex_;
   SemaphoreHandle_t transport_{};

@@ -41,10 +41,11 @@ vollständig ausfüllen und nicht zutreffende Punkte kurz kennzeichnen.
 ## Lizenz der Beiträge
 
 Das Projekt steht unter der GNU General Public License Version 3
-(`GPL-3.0-only`). Mit dem Einreichen eines Beitrags bestätigt der Beitragende,
-dass er die erforderlichen Rechte daran besitzt und ihn unter denselben
-GPL-3.0-Bedingungen bereitstellt. Beitragende behalten das Urheberrecht an ihren
-eigenen Beiträgen.
+(`GPL-3.0-only`) in Kombination mit der Commons Clause v1.0
+(`GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0`). Neue Beiträge werden
+unter denselben Lizenzbedingungen bereitgestellt. Beitragende behalten das
+Urheberrecht an ihren eigenen Beiträgen. Für bereits angenommene Beiträge
+gelten die zum Zeitpunkt ihrer Einreichung vereinbarten Lizenzbedingungen.
 
 ## Lokale Prüfung
 

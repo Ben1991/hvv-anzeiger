@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hvv-anzeiger"
-version = "3.1.0"
+dynamic = ["version"]
 description = "HVV departure display for Raspberry Pi, Home Assistant and ESPHome"
 readme = "README.md"
-license = "GPL-3.0-only"
+license = "GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
@@ -37,6 +37,10 @@ hvv-web = "hvv_display.web:main"
 
 [tool.setuptools.packages.find]
 include = ["hvv_display*"]
+
+[tool.setuptools.dynamic]
+version = {file = ["esphome/VERSION"]}
+
 
 [tool.ruff]
 target-version = "py313"

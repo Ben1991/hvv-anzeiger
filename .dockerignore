@@ -1,4 +1,6 @@
 *
+!esphome/
+!esphome/VERSION
 !hvv_display/
 !hvv_display/*.py
 !requirements-container.txt
