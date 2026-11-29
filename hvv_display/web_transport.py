@@ -213,6 +213,9 @@ def make_handler(application: WebApplication) -> type[BaseHTTPRequestHandler]:
             if path == "/change-password":
                 self._send(application.password_change_page())
                 return
+            if path == "/api/info":
+                self._send_json(application.info())
+                return
             if path in {"/api/health", "/api/diagnostics", "/diagnostics"}:
                 self.connection.settimeout(2)
                 if not application.allow_health_request():
