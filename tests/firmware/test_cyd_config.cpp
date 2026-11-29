@@ -5,6 +5,7 @@
 using namespace esphome::hvv_cyd;
 
 int main() {
+  assert(std::string(DEFAULT_WEB_PASSWORD) == "hvv-anzeiger");
   assert(valid_label(""));
   assert(valid_label("Ä1ß"));
   assert(!valid_label("ABCD"));

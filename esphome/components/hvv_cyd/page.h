@@ -20,6 +20,8 @@ input,select{width:100%;background:white;color:inherit}button{background:white;c
 button:disabled{opacity:.55;cursor:default}button.primary{background:#b41e32;border-color:#b41e32;color:white}
 button.danger{color:#961528}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #246fba;outline-offset:2px}
 [aria-invalid=true]{border-color:#b41e32}.error{color:#961528;font-weight:600}
+.warning{border:2px solid #a46b00;border-radius:.65rem;padding:1rem;margin:0 0 1rem;background:#fff4ce;color:#4c3500}
+.warning h2{margin:0 0 .4rem}
 .row,.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
 .results{padding:0;list-style:none;margin:.25rem 0}.results button{width:100%;text-align:left;margin:.2rem 0}
 [hidden]{display:none!important}
@@ -28,6 +30,15 @@ button.danger{color:#961528}button:focus-visible,input:focus-visible,select:focu
 <main>
   <p id="boot" role="status">Konfiguration wird geladen …</p>
   <form id="editor" hidden>
+    <section id="password-warning" class="warning" role="alert" hidden>
+      <h2>Standardpasswort aktiv</h2>
+      <p>Diese Seite verwendet noch das gemeinsame Standardpasswort <code>hvv-anzeiger</code>. Ändere es, damit andere Geräte im WLAN es nicht erraten können.</p>
+      <ol>
+        <li>Setze in deiner privaten <code>esphome/secrets.yaml</code> unter <code>cyd_web_password</code> ein eigenes Passwort aus 12 bis 64 druckbaren ASCII-Zeichen; mindestens 16 zufällige Zeichen sind empfehlenswert.</li>
+        <li>Verweise in <code>esphome/hvv-cyd.local.yaml</code> unter <code>substitutions</code> mit <code>hvv_cyd_web_password: !secret cyd_web_password</code> darauf.</li>
+        <li>Baue die Firmware neu und übertrage sie per OTA oder USB. Die vollständige Anleitung steht in der <a href="https://github.com/Ben1991/hvv-anzeiger/blob/main/docs/esp32-stations.md#im-browser-konfigurieren">CYD-Anleitung</a>.</li>
+      </ol>
+    </section>
     <fieldset id="fields">
       <div id="stations"></div>
       <button type="button" id="add">Haltestelle hinzufügen</button>
@@ -393,6 +404,7 @@ async function init() {
   try {
     const state = await api('/config');
     revision = state.revision;
+    byId('password-warning').hidden = state.password_is_default !== true;
     stations = state.stations.map(station => ({
       ...blankStation(), ...station,
       routes: (station.routes || []).map(route => ({...blankRoute(), ...route}))

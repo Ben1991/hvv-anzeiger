@@ -31,7 +31,9 @@ test("CYD editor handles stale search, validation and a retryable save", async (
     if (path === "/") return route.fulfill({ contentType: "text/html", body: pageSource });
     expect(request.headers()["x-hvv-config"]).toBe("1");
     if (path === "/config" && request.method() === "GET")
-      return route.fulfill({ json: { revision: 7, stations: saved || [] } });
+      return route.fulfill({ json: {
+        revision: 7, stations: saved || [], password_is_default: true,
+      } });
     if (path === "/search") {
       const { query } = request.postDataJSON();
       if (query === "Alt") {
@@ -60,6 +62,8 @@ test("CYD editor handles stale search, validation and a retryable save", async (
   });
 
   await page.goto("http://cyd.test/");
+  await expect(page.getByRole("alert")).toContainText("Standardpasswort aktiv");
+  await expect(page.getByRole("alert")).toContainText("!secret cyd_web_password");
   await page.getByRole("button", { name: "Haltestelle hinzufügen" }).click();
   const search = page.getByLabel("Haltestelle suchen", { exact: true });
   await search.fill("Alt");
@@ -115,4 +119,21 @@ test("CYD editor handles stale search, validation and a retryable save", async (
   await expect(page.getByRole("heading", { name: "Altona" })).toBeVisible();
   await expect(page.getByText("Gewähltes Ziel · Mitte")).toBeVisible();
   await expect(page.getByText("example:altona")).toHaveCount(0);
+});
+
+test("CYD editor hides the default-password warning for a custom password", async ({ page }) => {
+  await page.route("http://cyd.test/**", async route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === "/") return route.fulfill({ contentType: "text/html", body: pageSource });
+    expect(route.request().headers()["x-hvv-config"]).toBe("1");
+    return route.fulfill({
+      json: { revision: 1, stations: [], password_is_default: false },
+    });
+  });
+
+  await page.goto("http://cyd.test/");
+  await expect(page.locator("#password-warning")).toBeHidden();
+  await page.screenshot({
+    path: `${screenshots}/cyd-config-custom-password.png`, fullPage: true,
+  });
 });

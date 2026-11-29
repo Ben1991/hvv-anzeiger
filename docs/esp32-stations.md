@@ -10,25 +10,29 @@ für normale Änderungen ist nicht erforderlich.
 
 Voraussetzung: Führe zuerst die [CYD-Ersteinrichtung](esp32-setup.md#schnellstart-für-windows-cyd-einrichten-und-flashen)
 aus. Dabei entstehen das private `esphome/secrets.yaml` und das lokale Profil
-`esphome/hvv-cyd.local.yaml`. Die Seite bleibt deaktiviert, bis du das folgende
-Webpasswort ergänzt und die Firmware erneut überträgst.
+`esphome/hvv-cyd.local.yaml`. Die Browserseite ist nach der Einrichtung
+verfügbar. Wenn du kein eigenes Webpasswort konfigurierst, verwendet die
+Firmware das gemeinsame Standardpasswort `hvv-anzeiger`. Ändere es möglichst
+vor dem ersten Login: Der Gerätezugriff ist nur für dein privates WLAN gedacht
+und Basic-Auth über HTTP verschlüsselt das Passwort nicht.
 
 - **Benutzername** `cyd`
-- **Passwort** der selbst gewählte Wert von `cyd_web_password` in
-  `esphome/secrets.yaml`. Es gibt kein Standardpasswort.
+- **Passwort** `hvv-anzeiger`, solange du kein eigenes Passwort konfiguriert
+  hast; andernfalls dein Wert von `cyd_web_password` in `esphome/secrets.yaml`.
 
-1. Lege in deiner privaten Datei `esphome/secrets.yaml` einen neuen Eintrag
-   `cyd_web_password` mit einem eigenen zufälligen Passwort aus 16 bis 64
-   ASCII-Buchstaben (A–Z, a–z) und Ziffern an. Ersetze im Beispiel den
-   Platzhalter durch dein Passwort. Dieses Webpasswort ist getrennt vom
-   WLAN-Passwort und den Geofox-Zugangsdaten.
+1. Lege in deiner privaten Datei `esphome/secrets.yaml` einen Eintrag
+   `cyd_web_password` mit einem eigenen Passwort aus 12 bis 64 druckbaren
+   ASCII-Zeichen an. Mindestens 16 zufällige Zeichen sind empfehlenswert.
+   Ersetze im Beispiel den Platzhalter durch dein Passwort. Dieses Webpasswort
+   ist getrennt vom WLAN-Passwort und den Geofox-Zugangsdaten.
 
    ```yaml
    cyd_web_password: "DEIN_EIGENES_PASSWORT"
    ```
 
 2. Ergänze unter dem vorhandenen Abschnitt `substitutions:` in
-   `esphome/hvv-cyd.local.yaml` den Verweis auf das Passwort.
+   `esphome/hvv-cyd.local.yaml` den Verweis auf das Passwort. Ohne diese Zeile
+   verwendet die Firmware weiterhin das Standardpasswort.
 
    ```yaml
    substitutions:
@@ -36,9 +40,10 @@ Webpasswort ergänzt und die Firmware erneut überträgst.
    ```
 
    Baue und übertrage die Firmware mit dem üblichen
-   [CYD-Updateablauf](esp32-setup.md#firmware-aktualisieren). Das ist einmal
-   zum Einschalten der Webseite und bei jeder Passwortänderung nötig. Ohne
-   diese Einstellung bleibt der Webzugang deaktiviert.
+   [CYD-Updateablauf](esp32-setup.md#firmware-aktualisieren). Das ist bei
+   jeder Passwortänderung nötig. Die Webseite zeigt einen Hinweis, solange
+   das Standardpasswort aktiv ist; nach dem Flashen mit eigenem Passwort
+   verschwindet er.
 3. Verbinde dein Handy oder deinen Computer mit demselben privaten WLAN wie das
    CYD. Öffne `http://hvv-cyd.local:8080` oder `http://<CYD-IPv4-Adresse>:8080`
    (zum Beispiel `http://192.168.1.50:8080`). Melde dich mit Benutzername
@@ -79,11 +84,26 @@ Filter einmal aus den aktuellen Geofox-Vorschlägen neu aus. Beim ersten
 bestätigten **Speichern** schreibt das Gerät die Auswahl dauerhaft in seinen
 Flash. Danach hat diese gespeicherte Auswahl Vorrang vor
 `hvv_stations_json`. Das YAML-Profil bleibt als Ersteinrichtungs- und
-Wiederherstellungsweg verfügbar. Entfernst du die Passwort-Substitution und
-überträgst die Firmware erneut, ist die Webseite aus und das Gerät zeigt wieder
-die YAML-Startwerte. Der gespeicherte Satz bleibt im Gerätespeicher, wird bei
-deaktiviertem Webzugang aber nicht geladen. Aktivierst du die Seite später
-erneut, wird der letzte gespeicherte Satz wieder übernommen.
+Ersteinrichtungsquelle verfügbar. Entfernst du die Passwort-Substitution und
+überträgst die Firmware erneut, bleibt der Webzugang mit dem Standardpasswort
+`hvv-anzeiger` aktiv. Bereits im Browser gespeicherte Haltestellen bleiben im
+Flash und haben weiter Vorrang vor `hvv_stations_json`; das erneute Flashen
+allein setzt sie nicht zurück.
+
+Um tatsächlich wieder mit den YAML-Startwerten zu beginnen, lösche den
+gesamten Flash und spiele die Firmware anschließend per USB neu auf. Dabei
+werden auch die Firmware und alle Geräteeinstellungen gelöscht; OTA ist danach
+nicht möglich, bis die Firmware per USB wieder installiert wurde. Ersetze
+`COM4` durch den CYD-Port im Windows-Geräte-Manager:
+
+```powershell
+.\.venv-esphome\Scripts\python.exe -m esptool --chip esp32 --port COM4 erase-flash
+.\.venv-esphome\Scripts\python.exe -m esphome run esphome/hvv-cyd.local.yaml --device COM4
+```
+
+Der zweite Befehl baut das lokale Profil neu und flasht es über USB. Deine
+privaten YAML- und Secrets-Dateien bleiben dabei erhalten. Danach nutzt das CYD
+wieder `hvv_stations_json` als Ausgangswert.
 
 ## Eine Haltestelle eintragen (YAML)
 

@@ -503,14 +503,41 @@ verschlüsselte ESPHome-API optional zur Anzeige der Gerätesensoren nutzen.
 3. Prüfe auf dem Display die Uhrzeit und die Beispielabfahrten. Bei Problemen
    hilft der [Funktionscheck](docs/esp32-setup.md#4-funktion-am-gerät-prüfen).
 4. Aktiviere [die lokale Konfigurationsseite](docs/esp32-stations.md#im-browser-konfigurieren)
-   einmalig per Firmware-Update und setze in `esphome/secrets.yaml` ein eigenes
-   Webpasswort. Öffne danach im selben privaten WLAN
+   per Firmware-Update. Ohne eigenes Passwort gilt zunächst das bekannte
+   Standardpasswort `hvv-anzeiger` (Benutzername `cyd`); ändere es möglichst
+   vor dem ersten Login wie in der [CYD-Anleitung](docs/esp32-stations.md#im-browser-konfigurieren)
+   beschrieben. Öffne danach im selben privaten WLAN
    `http://hvv-cyd.local:8080` und melde dich als `cyd` an. Suche eine
    Haltestelle, wähle ihre Linien und je Linie eine Richtung oder Zielstation
    und speichere. Gespeicherte Einstellungen bleiben im CYD erhalten; weitere
    Änderungen gehen direkt im Browser. Die
    [Schritt-für-Schritt-Anleitung](docs/esp32-stations.md#im-browser-konfigurieren)
-   erklärt auch Fehlerbehebung und YAML-Wiederherstellung.
+   erklärt auch Fehlerbehebung und wie du per USB auf YAML-Startwerte
+   zurücksetzt.
+
+#### CYD später selbst per WLAN (OTA) aktualisieren
+
+Das geht ohne Codex von einem Windows-PC im selben WLAN. Wechsle in PowerShell
+in den geklonten Projektordner und aktualisiere die Projektdateien:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+```
+
+Übertrage danach die Firmware auf das CYD:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-esphome.ps1 -Profile hvv-cyd -Flash -Device hvv-cyd.local
+```
+
+Das Skript baut die Firmware und lädt sie drahtlos hoch. Es verwendet dein
+lokales `esphome/hvv-cyd.local.yaml` und `esphome/secrets.yaml`; diese Dateien
+bleiben privat und werden beim Aktualisieren nicht ersetzt. Falls
+`hvv-cyd.local` nicht gefunden wird, nimm stattdessen die IP-Adresse des CYD
+aus dem Router, z. B. `-Device 192.168.1.50`. PC und CYD müssen im selben
+privaten WLAN sein. Weitere Optionen und die USB-Alternative stehen in der
+[Update-Anleitung](docs/esp32-setup.md#firmware-aktualisieren).
 
 [Design-Prototyp für die Haltestellenverwaltung](https://id-preview--fad7dbae-eefe-486c-8f53-d21cc349bfcf.lovable.app)
 
@@ -592,8 +619,9 @@ Die Ausgaben beider Systeme folgen demselben versionierten Display-Datenmodell;
 Konfiguration und Laufzeit bleiben getrennt. Pi-Änderungen erfolgen über die
 Weboberfläche oder `config.json`. CYD-Änderungen erfolgen nach der einmaligen
 Aktivierung im Browser und werden im Gerätespeicher gehalten.
-`esphome/hvv-cyd.local.yaml` liefert die Startwerte und dient als Alternative
-zur Wiederherstellung. Siehe
+`esphome/hvv-cyd.local.yaml` liefert die Startwerte; nach Browser-Speicherung
+ist zum Wiederherstellen ein vollständiges Löschen des Flashs per USB nötig.
+Siehe
 [Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
 
 Die Playwright-Ende-zu-Ende-Prüfung belegt den Browserablauf mit simulierten
@@ -1852,6 +1880,22 @@ Geheimnisse veröffentlichen.
   GitHub Actions nicht geprüft werden.
 
 ## Release Notes
+
+### Release V3.1.0 – Haltestellen direkt am CYD einstellen
+
+- **Neue Browser-Konfiguration:** Haltestellen suchen, Linien und Filter für
+  Richtung oder Zielstation auswählen und die Einstellungen direkt im CYD
+  speichern. Änderungen benötigen keinen erneuten Firmware-Upload.
+- **Sicherer Webzugang:** Ohne eigenes Passwort verwendet das CYD zunächst das
+  gemeinsame Standardpasswort `hvv-anzeiger` und zeigt nach der Anmeldung einen
+  Hinweis zum Ändern. Die Anleitung erklärt Passwort, WLAN-Beschränkung und
+  OTA-Update.
+- **Anzeige und Einrichtung:** CYD-Linienkennzeichen gleichen nun der
+  Raspberry-Pi-Anzeige. Die Hardware- und Home-Assistant-Anleitungen wurden
+  ergänzt.
+
+[Änderungen seit V3.0.1](https://github.com/Ben1991/hvv-anzeiger/compare/V3.0.1...V3.1.0) ·
+[Vollständige Release Notes](https://github.com/Ben1991/hvv-anzeiger/releases/tag/V3.1.0)
 
 ### Release V3.0.1 – Buslinienkennzeichen im CYD
 

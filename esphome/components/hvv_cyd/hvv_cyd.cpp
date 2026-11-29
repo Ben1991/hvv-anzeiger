@@ -432,6 +432,7 @@ esp_err_t Cyd::serve(httpd_req_t *request) {
       out["revision"] = revision_;
       settings = stations_.empty() ? defaults_ : stations_;
     }
+    out["password_is_default"] = password_ == DEFAULT_WEB_PASSWORD;
     JsonDocument parsed;
     if (deserializeJson(parsed, settings))
       error(request, "500 Internal Server Error", "Das Startprofil ist ungültig.");
