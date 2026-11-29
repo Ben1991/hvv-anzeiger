@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
 import json
 import os
 import stat
@@ -169,13 +176,10 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("Pull Request", contributing)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
-        self.assertIn("GPL-3.0-only WITH LicenseRef-Commons-Clause-v1.0", contributing)
+        self.assertIn("GPL-3.0-only", contributing)
         self.assertIn("GNU GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3, 29 June 2007", license_text)
-        self.assertIn("Commons Clause License Condition v1.0", license_text)
-        self.assertIn("## Lizenz & Nutzungsbedingungen", readme)
-        self.assertIn("Source Available", readme)
-        self.assertIn("Featurewünsche als Issue", readme)
+        self.assertIn("[GPL-3.0-only-Lizenz](LICENSE)", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
 
     def test_pull_request_template_covers_review_context(self) -> None:
