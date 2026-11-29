@@ -171,6 +171,7 @@ class ProjectArtifactTest(unittest.TestCase):
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         codeowners = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
+        project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn("](SECURITY.md)", readme)
         self.assertIn("](CONTRIBUTING.md)", readme)
         self.assertIn("/security/advisories/new", security)
