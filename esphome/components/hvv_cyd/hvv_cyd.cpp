@@ -424,7 +424,18 @@ esp_err_t Cyd::serve(httpd_req_t *request) {
     httpd_resp_set_hdr(request, "Content-Security-Policy",
                        "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
                        "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
-    httpd_resp_send(request, PAGE, sizeof(PAGE) - 1);
+    constexpr char VERSION_MARKER[] = "{{HVV_VERSION}}";
+    const char *version_slot = std::strstr(PAGE, VERSION_MARKER);
+    if (!version_slot) return ESP_FAIL;
+    const size_t prefix_size = static_cast<size_t>(version_slot - PAGE);
+    const char *suffix = version_slot + sizeof(VERSION_MARKER) - 1;
+    const size_t suffix_size = sizeof(PAGE) - 1 - static_cast<size_t>(suffix - PAGE);
+    if (httpd_resp_send_chunk(request, PAGE, prefix_size) != ESP_OK ||
+        httpd_resp_send_chunk(request, version_.data(), version_.size()) != ESP_OK ||
+        httpd_resp_send_chunk(request, suffix, suffix_size) != ESP_OK ||
+        httpd_resp_send_chunk(request, nullptr, 0) != ESP_OK) {
+      return ESP_FAIL;
+    }
     return ESP_FAIL;
   }
   if (request->method == HTTP_GET && uri == "/api/info") {
