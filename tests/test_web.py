@@ -70,6 +70,9 @@ class WebApplicationTest(unittest.TestCase):
         auth = "Basic " + base64.b64encode(b"hvv-anzeiger:test-web-password").decode()
         try:
             for path in ("/api/health", "/api/diagnostics", "/api/info", "/diagnostics"):
+                with self.assertRaises(HTTPError) as denied:
+                    urlopen(base_url + path)  # noqa: S310
+                self.assertEqual(denied.exception.code, 401)
             info_request = Request(  # noqa: S310
                 base_url + "/api/info", headers={"Authorization": auth}
             )
@@ -84,10 +87,6 @@ class WebApplicationTest(unittest.TestCase):
                         "repository": "https://github.com/Ben1991/hvv-anzeiger",
                     },
                 )
-
-                with self.assertRaises(HTTPError) as denied:
-                    urlopen(base_url + path)  # noqa: S310
-                self.assertEqual(denied.exception.code, 401)
             with urlopen(base_url + "/_healthz") as healthcheck:  # noqa: S310
                 self.assertEqual(healthcheck.status, 204)
                 self.assertEqual(healthcheck.read(), b"")
