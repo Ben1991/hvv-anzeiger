@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
 import base64
 import errno
 import json
@@ -62,10 +69,32 @@ class WebApplicationTest(unittest.TestCase):
         base_url = f"http://127.0.0.1:{server.server_port}"
         auth = "Basic " + base64.b64encode(b"hvv-anzeiger:test-web-password").decode()
         try:
-            for path in ("/api/health", "/api/diagnostics", "/diagnostics"):
+            api_paths = (
+                "/api/health",
+                "/api/diagnostics",
+                "/api/info",
+                "/diagnostics",
+            )
+            for path in api_paths:
                 with self.assertRaises(HTTPError) as denied:
                     urlopen(base_url + path)  # noqa: S310
                 self.assertEqual(denied.exception.code, 401)
+            info_request = Request(  # noqa: S310
+                base_url + "/api/info", headers={"Authorization": auth}
+            )
+            with urlopen(info_request) as response:  # noqa: S310
+                self.assertEqual(
+                    json.load(response)["meta"],
+                    {
+                        "app": "HVV-Anzeiger",
+                        "version": "3.1.1",
+                        "author": "Ben1991",
+                        "license": (
+                            "GPLv3 + Commons Clause (Free for personal use only)"
+                        ),
+                        "repository": "https://github.com/Ben1991/hvv-anzeiger",
+                    },
+                )
             with urlopen(base_url + "/_healthz") as healthcheck:  # noqa: S310
                 self.assertEqual(healthcheck.status, 204)
                 self.assertEqual(healthcheck.read(), b"")
@@ -247,6 +276,11 @@ class WebApplicationTest(unittest.TestCase):
         self.assertIn(f'name="csrf_token" value="{self.app.csrf_token}"', settings)
         self.assertIn(f'name="csrf_token" value="{self.app.csrf_token}"', dashboard)
         self.assertIn('name="web_password"', settings)
+        self.assertIn("HVV-Anzeiger 3.1.1 by Ben1991", dashboard)
+        self.assertIn(
+            'target="_blank" rel="noopener noreferrer">GitHub</a>',
+            dashboard,
+        )
 
     def test_web_password_is_saved_with_restricted_permissions_and_used_immediately(
         self,

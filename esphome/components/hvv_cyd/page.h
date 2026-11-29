@@ -1,3 +1,10 @@
+// Copyright (c) 2026 Ben1991
+// Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+// Private/DIY use is free. Commercial sale of this software or pre-flashed
+// hardware devices by third parties is strictly prohibited.
+// All commercial rights reserved by the original author (Ben1991).
+// See LICENSE and README.md for full details.
+
 #pragma once
 
 namespace esphome::hvv_cyd {
@@ -8,8 +15,8 @@ inline constexpr char PAGE[] = R"HVVPAGE(<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haltestellen · HVV-Anzeiger</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172634;font:16px/1.5 system-ui,sans-serif}
-header{background:#162d41;color:white}header div,main{max-width:48rem;margin:auto;padding:1rem}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f3f5f7;color:#172634;font:16px/1.5 system-ui,sans-serif}
+header{background:#162d41;color:white}header div,main{max-width:48rem;margin:auto;padding:1rem}main{flex:1}
 header span{font-weight:650}h1{font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.2;margin:.35rem 0 .5rem}
 h2{font-size:1.2rem;margin:0}h3{font-size:1rem;margin:0}
 p{margin:.25rem 0 .7rem}small{display:block;color:#435464;margin:.2rem 0 .5rem}
@@ -24,6 +31,7 @@ button.danger{color:#961528}button:focus-visible,input:focus-visible,select:focu
 .warning h2{margin:0 0 .4rem}
 .row,.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
 .results{padding:0;list-style:none;margin:.25rem 0}.results button{width:100%;text-align:left;margin:.2rem 0}
+.app-footer{max-width:48rem;width:100%;margin:auto;padding:.6rem 1rem 1rem;color:#596b79;text-align:center;font-size:.8rem}.app-footer a{color:#125d91}
 [hidden]{display:none!important}
 </style>
 <header><div><span>HVV-Anzeiger</span><h1>Haltestellen und Routen</h1></div></header>
@@ -420,6 +428,7 @@ async function init() {
 init();
 </script>
 </main>
+<footer class="app-footer">HVV-Anzeiger <span>{{HVV_VERSION}}</span> by Ben1991 &ndash; Free for personal use only | <a href="https://github.com/Ben1991/hvv-anzeiger" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </html>)HVVPAGE";
 
 }  // namespace esphome::hvv_cyd

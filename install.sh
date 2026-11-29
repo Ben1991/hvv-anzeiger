@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
 set -Eeuo pipefail
 
 APP_DIR="${HVV_APP_DIR:-/opt/hvv-anzeiger}"
@@ -223,6 +230,7 @@ sudo cp -R \
   "$SOURCE_DIR/docs" \
   "$SOURCE_DIR/tests" \
   "$STAGING_DIR/"
+sudo install -D -m 0644 "$SOURCE_DIR/esphome/VERSION" "$STAGING_DIR/esphome/VERSION"
 sudo install -m 0644 \
   "$SOURCE_DIR/.gitignore" \
   "$SOURCE_DIR/README.md" \

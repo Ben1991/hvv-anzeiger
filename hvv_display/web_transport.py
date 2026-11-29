@@ -1,3 +1,10 @@
+# Copyright (c) 2026 Ben1991
+# Licensed under GNU GPLv3 + Commons Clause v1.0 (Source Available).
+# Private/DIY use is free. Commercial sale of this software or pre-flashed
+# hardware devices by third parties is strictly prohibited.
+# All commercial rights reserved by the original author (Ben1991).
+# See LICENSE and README.md for full details.
+
 # ruff: noqa: E501
 """HTTP transport, request handler and server lifecycle for the web UI."""
 
@@ -205,6 +212,9 @@ def make_handler(application: WebApplication) -> type[BaseHTTPRequestHandler]:
                 return
             if path == "/change-password":
                 self._send(application.password_change_page())
+                return
+            if path == "/api/info":
+                self._send_json(application.info())
                 return
             if path in {"/api/health", "/api/diagnostics", "/diagnostics"}:
                 self.connection.settimeout(2)

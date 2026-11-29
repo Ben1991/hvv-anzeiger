@@ -21,6 +21,27 @@ Release-Regeln haben Vorrang.
 - Verändere keine installierte Konfiguration und starte, flashe oder
   konfiguriere keine Geräte oder Dienste ohne entsprechenden Auftrag.
 
+## Lizenz und Beiträge
+
+- Maßgeblich sind `LICENSE` und der Abschnitt „Lizenz & Nutzungsbedingungen“
+  in `README.md`: GNU GPLv3 in Kombination mit der Commons Clause v1.0
+  (Source Available). Private/persönliche Nutzung, Änderungen und eigene
+  DIY-Aufbauten sind kostenlos. Issues, Featurewünsche, Code-Reviews und
+  Beiträge zur Weiterentwicklung sind willkommen.
+- Dritte dürfen die Software, abgeleitete Versionen, kostenpflichtige Dienste
+  auf ihrer Basis oder vorbespielte Hardware-Geräte nicht ohne ausdrückliche
+  schriftliche Genehmigung kommerziell anbieten. Die kommerziellen Rechte
+  verbleiben beim ursprünglichen Autor Ben1991. Behaupte keine weitergehende
+  kommerzielle Freigabe; verweise für Anfragen auf den Autor.
+- Für neu verfasste, projektinterne Quell- und Laufzeitdateien den
+  Lizenzkopf aus `README.md` verwenden. Shebangs und Encoding-Deklarationen
+  bleiben an erster Stelle. Bestehende Drittanbieter-Copyright- und
+  Lizenzhinweise in Vendored-Dateien bleiben unverändert.
+- Beitragende behalten das Urheberrecht an eigenen Beiträgen. Unterstelle
+  weder eine Rechteübertragung noch eine rückwirkende Lizenzänderung für
+  bereits angenommene Beiträge; prüfe bei entsprechenden Änderungen die
+  bestehenden Hinweise in `CONTRIBUTING.md`.
+
 ## Geräte- und Installationskompatibilität
 
 - Bestimme vor Änderungen den betroffenen Installationspfad und das konkrete
