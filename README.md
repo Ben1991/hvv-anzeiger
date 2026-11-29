@@ -110,20 +110,26 @@ Du kannst außerdem ein
 - [Mitwirken am Projekt](CONTRIBUTING.md)
 - [Projekt unterstützen](https://ko-fi.com/U3D523YISZ)
 
-Das Projekt ist unabhängig und kein offizielles Angebot des hvv, der HOCHBAHN
-oder Geofox. Fahrplandaten und Prognosen können unvollständig sein oder sich
-ändern. Beachte die Nutzungsbedingungen des hvv, besonders wenn du die
-Anzeige anderen Personen zugänglich machst.
-
 ## Lizenz & Nutzungsbedingungen
 
-Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der **Commons Clause (v1.0)** (*Source Available*).
+Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der
+**Commons Clause (v1.0)** (*Source Available*).
 
-* **Privat & DIY (erlaubt):** Du darfst den Code kostenlos herunterladen, für dich anpassen, auf deinen eigenen Raspberry Pi spielen und das Projekt für private Zwecke nachbauen sowie mit anderen teilen.
-* **Kommerzielle Nutzung durch Dritte (verboten):** Ohne ausdrückliche schriftliche Genehmigung des Autors ist es untersagt, diese Software oder abgeleitete Versionen zu verkaufen, als kostenpflichtigen Dienst anzubieten oder fertig bespielte Hardware-Geräte mit dieser Software kommerziell zu vertreiben.
-* **Rechte des Autors:** Die kommerziellen Rechte am Projekt verbleiben beim ursprünglichen Autor (`Ben1991`). Der Autor behält sich vor, das Projekt selbst kommerziell zu vertreiben oder gesonderte kommerzielle Lizenzen zu vergeben.
+* **Privat & DIY (erlaubt):** Du darfst den Code kostenlos herunterladen, für
+  dich anpassen, auf deinen eigenen Raspberry Pi spielen und das Projekt für
+  private Zwecke nachbauen sowie mit anderen teilen.
+* **Kommerzielle Nutzung durch Dritte (verboten):** Ohne ausdrückliche
+  schriftliche Genehmigung des Autors ist es untersagt, diese Software oder
+  abgeleitete Versionen zu verkaufen, als kostenpflichtigen Dienst anzubieten
+  oder fertig bespielte Hardware-Geräte mit dieser Software kommerziell zu
+  vertreiben.
+* **Rechte des Autors:** Alle kommerziellen Verwertungsrechte am Projekt
+  verbleiben ausschließlich beim ursprünglichen Autor (`Ben1991`). Der Autor
+  behält sich vor, das Projekt selbst kommerziell zu vertreiben oder gesonderte
+  kommerzielle Lizenzen zu vergeben.
 
-Bei Interesse an einer kommerziellen Lizenz kontaktiere mich bitte direkt über GitHub.
+Bei Interesse an einer kommerziellen Lizenz kontaktiere mich bitte direkt über
+GitHub.
 
 Ich freue mich, wenn du den HVV-Anzeiger privat nutzt, an deine Bedürfnisse
 anpasst und mit anderen teilst. Ich habe die Lizenz angepasst, damit diese
@@ -133,3 +139,22 @@ kommerzielle Anfragen selbst entscheiden und bei passenden Vereinbarungen auch
 Zeit und Mittel für Pflege und Weiterentwicklung sichern. An Code mitzuarbeiten,
 Fehler oder Featurewünsche als Issue zu melden und auch nur einen kleinen Teil
 beizusteuern bleibt ausdrücklich willkommen.
+
+## Hinweis & Haftungsausschluss (Disclaimer)
+
+* **Kein offizielles hvv-Produkt:** Dieses private Community-Projekt steht in
+  keiner offiziellen Verbindung zum hvv, zur HOCHBAHN oder zu Geofox. Genannte
+  Marken- und Produktnamen gehören den jeweiligen Rechteinhabern und dienen
+  ausschließlich der Beschreibung der Kompatibilität.
+* **Eigene Geofox-Zugangsdaten erforderlich:** Für den Betrieb brauchst du
+  eigene Zugangsdaten zur Geofox-GTI-Schnittstelle. Du kannst den Zugang bei
+  der HOCHBAHN beantragen; die Schnittstelle wird kostenfrei bereitgestellt,
+  ein Anspruch auf Zugang besteht jedoch nicht. Die Daten dürfen nur für eine
+  Fahrplanauskunft genutzt werden, die Endnutzern kostenlos zur Verfügung
+  steht. Im Projekt und in Hardware-Bausätzen oder Geräten sind keine
+  Zugangsdaten enthalten. Siehe die
+  [aktuellen hvv-Informationen und Nutzungsbedingungen](https://www.hvv.de/de/fahrplaene/abruf-fahrplaninfos/datenabruf).
+* **Haftung:** Du nutzt die Software und baust Hardware auf eigene
+  Verantwortung. Es wird keine Gewähr für dauerhafte Verfügbarkeit,
+  Aktualität oder Richtigkeit der abgerufenen Fahrplandaten übernommen.
+  Zwingende gesetzliche Haftung bleibt unberührt.
