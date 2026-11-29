@@ -39,10 +39,8 @@ hvv-web = "hvv_display.web:main"
 include = ["hvv_display*"]
 
 [tool.setuptools.dynamic]
-version = {file = ["hvv_display/VERSION"]}
+version = {file = ["esphome/VERSION"]}
 
-[tool.setuptools.package-data]
-hvv_display = ["VERSION"]
 
 [tool.ruff]
 target-version = "py313"
