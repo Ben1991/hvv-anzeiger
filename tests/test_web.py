@@ -69,7 +69,13 @@ class WebApplicationTest(unittest.TestCase):
         base_url = f"http://127.0.0.1:{server.server_port}"
         auth = "Basic " + base64.b64encode(b"hvv-anzeiger:test-web-password").decode()
         try:
-            for path in ("/api/health", "/api/diagnostics", "/api/info", "/diagnostics"):
+            api_paths = (
+                "/api/health",
+                "/api/diagnostics",
+                "/api/info",
+                "/diagnostics",
+            )
+            for path in api_paths:
                 with self.assertRaises(HTTPError) as denied:
                     urlopen(base_url + path)  # noqa: S310
                 self.assertEqual(denied.exception.code, 401)
@@ -83,7 +89,9 @@ class WebApplicationTest(unittest.TestCase):
                         "app": "HVV-Anzeiger",
                         "version": "3.1.1",
                         "author": "Ben1991",
-                        "license": "GPLv3 + Commons Clause (Free for personal use only)",
+                        "license": (
+                            "GPLv3 + Commons Clause (Free for personal use only)"
+                        ),
                         "repository": "https://github.com/Ben1991/hvv-anzeiger",
                     },
                 )
