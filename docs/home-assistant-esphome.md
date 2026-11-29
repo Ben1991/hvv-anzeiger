@@ -30,5 +30,5 @@ Backend des anderen.
   lokale Konfiguration prüfen, anpassen und Firmware neu flashen.
 
 Für Installation und Updates des Pi-Systems gelten die
-[Pi-Anleitung](../README.md#installieren). CYD-Stationen werden ausschließlich
+[Pi-Anleitung](complete-guide.md#raspberry-pi-mit-ili-display-einrichten). CYD-Stationen werden ausschließlich
 im lokalen ESPHome-Profil gepflegt.
