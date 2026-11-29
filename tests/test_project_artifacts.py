@@ -191,6 +191,24 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("eigene Zugangsdaten zur Geofox-GTI-Schnittstelle", readme)
         self.assertIn("ein Anspruch auf Zugang besteht jedoch nicht", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
+        version_file = ROOT / "hvv_display" / "VERSION"
+        self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.1")
+        self.assertIn('dynamic = ["version"]', project)
+        self.assertIn(
+            'version = {file = ["hvv_display/VERSION"]}',
+            project,
+        )
+        firmware_page = (
+            ROOT / "esphome" / "components" / "hvv_cyd" / "page.h"
+        ).read_text(encoding="utf-8")
+        firmware_server = (
+            ROOT / "esphome" / "components" / "hvv_cyd" / "hvv_cyd.cpp"
+        ).read_text(encoding="utf-8")
+        self.assertIn('"/api/info"', firmware_server)
+        self.assertIn('meta["version"] = version_', firmware_server)
+        self.assertIn('id="app-version"', firmware_page)
+        self.assertIn('target="_blank" rel="noopener noreferrer"', firmware_page)
+        self.assertIn("Free for personal use only", firmware_page)
 
     def test_pull_request_template_covers_review_context(self) -> None:
         template = (ROOT / ".github" / "pull_request_template.md").read_text(
