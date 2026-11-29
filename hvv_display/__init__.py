@@ -7,4 +7,6 @@
 
 """HVV departure display."""
 
-__version__ = "3.1.0"
+from pathlib import Path
+
+__version__ = Path(__file__).with_name("VERSION").read_text(encoding="ascii").strip()
