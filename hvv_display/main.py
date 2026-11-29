@@ -19,6 +19,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from . import __version__
 from .clock import in_night_shutdown
 from .clock import time_is_synchronized as clock_is_synchronized
 from .config import ConfigError, load_config
@@ -163,6 +164,11 @@ def update_board(
 
 
 def run() -> int:
+    LOG.info(
+        "HVV-Anzeiger %s by Ben1991 (https://github.com/Ben1991/hvv-anzeiger) "
+        "- Free for personal use only",
+        __version__,
+    )
     args = _arguments()
     notifier = SystemdNotifier()
     publisher = HealthPublisher(
