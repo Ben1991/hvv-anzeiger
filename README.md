@@ -18,11 +18,11 @@ Wähle den Weg, der zu deinem Gerät passt.
 | System | Einrichtung | Konfiguration im laufenden Betrieb | Update |
 |---|---|---|---|
 | Raspberry Pi + ILI | [Pi installieren](#raspberry-pi-mit-ili-display-einrichten) | Haltestellen, Linien und Anzeige unter **Einstellungen** im [Pi-Webinterface](#konfigurieren) speichern. | Im ursprünglichen Checkout auf dem Pi [`./update.sh` ausführen](#anwendung-aktualisieren). |
-| ESP32 + CYD | [CYD einrichten](#esp32-schritt-für-schritt) | [Lokales ESPHome-Profil und Secrets bearbeiten](docs/esp32-setup.md#laufendes-cyd-konfigurieren), dann Firmware neu bauen und übertragen. | Projektdateien aktualisieren und [Firmware per WLAN (OTA) oder USB übertragen](docs/esp32-setup.md#firmware-aktualisieren). |
+| ESP32 + CYD | [CYD einrichten](#esp32-schritt-für-schritt) | [Haltestellen und Routen im lokalen Browser ändern](docs/esp32-stations.md#im-browser-konfigurieren). | Projektdateien aktualisieren und [Firmware per WLAN (OTA) oder USB übertragen](docs/esp32-setup.md#firmware-aktualisieren). |
 | Backend im Linux-/NAS-Container | [Container einrichten](docs/home-assistant.md#container-auf-linuxnas) | [Weboberfläche oder `data/config.json` nutzen](docs/home-assistant.md#laufenden-container-konfigurieren). | Auf dem Host [Repository aktualisieren, Image bauen und Container ersetzen](docs/home-assistant.md#python-hintergrunddienst-im-container). |
 | Home Assistant mit Pi-/Container-Backend | [HVV-Integration hinzufügen](docs/home-assistant.md#als-gerät-automatisch-erkennen) | HTTPS-Adresse und Webpasswort in HA einrichten. Haltestellen und Linien im Backend ändern. | [HVV-Integration ersetzen und HA neu starten](docs/home-assistant.md#native-hvv-integration-aktualisieren). |
 | Home Assistant mit REST-Paket | [YAML-Paket einrichten](docs/home-assistant.md#alternative-yaml-paket-und-rest-sensor) | Backend-Adresse und Webzugang in HA unter `/config/secrets.yaml` pflegen. Haltestellen und Linien im Backend ändern. | [Paketdatei abgleichen, HA-Konfiguration prüfen und HA neu starten](docs/home-assistant.md#home-assistant-paket-aktualisieren). |
-| Home Assistant mit ESP32 | [ESPHome-Gerät hinzufügen](#home-assistant-mit-esp32) | Geräteadresse und API-Schlüssel in HA hinterlegen. Haltestellen und Linien im CYD-Profil ändern und flashen. | [ESPHome-Integration mit Home Assistant aktualisieren](docs/home-assistant.md#integrierte-esphome-anbindung-aktualisieren). Die Gerätefirmware separat flashen. |
+| Home Assistant mit ESP32 | [ESPHome-Gerät hinzufügen](#home-assistant-mit-esp32) | Geräteadresse und API-Schlüssel in HA hinterlegen. Haltestellen und Linien über das CYD konfigurieren. | [ESPHome-Integration mit Home Assistant aktualisieren](docs/home-assistant.md#integrierte-esphome-anbindung-aktualisieren). Die Gerätefirmware separat flashen. |
 
 Für beide Anzeigen brauchst du [Geofox-Zugangsdaten](#geofox-zugang-beantragen).
 Beantrage den Zugang zuerst, falls du ihn noch nicht hast. Home Assistant und
@@ -502,8 +502,17 @@ verschlüsselte ESPHome-API optional zur Anzeige der Gerätesensoren nutzen.
    gibt es die [manuelle Einrichtung](docs/esp32-setup.md#manuelle-installation-oder-esphome-device-builder).
 3. Prüfe auf dem Display die Uhrzeit und die Beispielabfahrten. Bei Problemen
    hilft der [Funktionscheck](docs/esp32-setup.md#4-funktion-am-gerät-prüfen).
-4. Trage [eine eigene Haltestelle](docs/esp32-stations.md#eine-haltestelle-eintragen)
-   ein, übertrage die Änderung und prüfe, ob die gewünschte Verbindung erscheint.
+4. Aktiviere [die lokale Konfigurationsseite](docs/esp32-stations.md#im-browser-konfigurieren)
+   einmalig per Firmware-Update und setze in `esphome/secrets.yaml` ein eigenes
+   Webpasswort. Öffne danach im selben privaten WLAN
+   `http://hvv-cyd.local:8080` und melde dich als `cyd` an. Suche eine
+   Haltestelle, wähle ihre Linien und je Linie eine Richtung oder Zielstation
+   und speichere. Gespeicherte Einstellungen bleiben im CYD erhalten; weitere
+   Änderungen gehen direkt im Browser. Die
+   [Schritt-für-Schritt-Anleitung](docs/esp32-stations.md#im-browser-konfigurieren)
+   erklärt auch Fehlerbehebung und YAML-Wiederherstellung.
+
+[Design-Prototyp für die Haltestellenverwaltung](https://id-preview--fad7dbae-eefe-486c-8f53-d21cc349bfcf.lovable.app)
 
 Für ein vorhandenes Gerät gibt es die [Migration älterer CYD-Profile](docs/esp32-setup.md#vorhandenes-cyd-vom-pi-backend-umstellen).
 Wenn die Anzeige läuft, kannst du [später drahtlos aktualisieren](docs/esp32-setup.md#firmware-aktualisieren)
@@ -565,14 +574,14 @@ Oberfläche. Zusätzlich sind Home Assistant und ESP32-Displays mit ESPHome mög
 
 Pi+ILI und ESP32+CYD sind zwei eigenständige Systeme. Beide beziehen Geofox-
 Daten, filtern und sortieren Abfahrten und zeigen sie lokal an. Das Pi-System
-nutzt den Python-Dienst und seine Weboberfläche. Das CYD enthält einen
-schlanken ESPHome-Backendteil mit festen Haltestellen in seinem lokalen Profil;
-es ruft Geofox direkt ab und hat keine Weboberfläche. Der Pi-Dienst und ein
-Containerhost sind für diesen ESP32-Betrieb nicht beteiligt.
+nutzt den Python-Dienst und seine Weboberfläche. Das CYD ruft Geofox direkt
+ab. Seine Haltestellen werden einmalig aus dem ESPHome-Profil als Startwerte
+geladen und nach dem Speichern im Flash des CYD gehalten. Das lokale
+ESPHome-Profil bleibt als Einrichtungs- und Wiederherstellungsweg verfügbar.
 
 | Funktion | Pi+ILI | ESP32+CYD | Pi-Weboberfläche |
 |---|---:|---:|---:|
-| Haltestellen, Linien und Ziele | `config.json` | lokales ESPHome-Profil | Pi-Konfiguration editieren |
+| Haltestellen, Linien und Ziele | `config.json` | Browser-Konfigurationsseite (Flash); YAML als Fallback | Pi-Konfiguration editieren |
 | Geofox-Abruf und Sortierung | Python-Backend | ESP32-Firmware | ✓ |
 | Display und Nachtmodus | ILI direkt am Pi | CYD-Firmware | Browseranzeige |
 | Helligkeit und Neustart | Pi-Hardware/systemd | ESPHome-Steuerung/OTA | Dienststeuerung |
@@ -581,9 +590,20 @@ Containerhost sind für diesen ESP32-Betrieb nicht beteiligt.
 
 Die Ausgaben beider Systeme folgen demselben versionierten Display-Datenmodell;
 Konfiguration und Laufzeit bleiben getrennt. Pi-Änderungen erfolgen über die
-Weboberfläche oder `config.json`. CYD-Haltestellen liegen in
-`esphome/hvv-cyd.local.yaml` und werden erst nach einem neuen Firmware-Flash
-aktiv. Siehe [Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
+Weboberfläche oder `config.json`. CYD-Änderungen erfolgen nach der einmaligen
+Aktivierung im Browser und werden im Gerätespeicher gehalten.
+`esphome/hvv-cyd.local.yaml` liefert die Startwerte und dient als Alternative
+zur Wiederherstellung. Siehe
+[Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
+
+Die Playwright-Ende-zu-Ende-Prüfung belegt den Browserablauf mit simulierten
+Geräte- und Geofox-Antworten. Die Screenshots zeigen den gespeicherten
+Happy Path und den Fehlerpfad, bei dem die Eingaben nach einem fehlgeschlagenen
+Speichervorgang im Formular erhalten bleiben:
+
+| Gespeichert | Speicherfehler, Eingaben bleiben erhalten |
+|---|---|
+| ![CYD-Konfiguration nach erfolgreichem Speichern](docs/screenshots/cyd-config-happy.png) | ![CYD-Konfiguration nach fehlgeschlagenem Speichern mit erhaltenen Eingaben](docs/screenshots/cyd-config-unhappy.png) |
 
 ![Beispielhafte Abfahrten ab Jungfernstieg Richtung Hauptbahnhof mit Bus, U-Bahn und S-Bahn](docs/hvv-anzeiger-preview.png)
 

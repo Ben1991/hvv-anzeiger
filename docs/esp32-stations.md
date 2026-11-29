@@ -1,12 +1,91 @@
-# Haltestellen für ESP32/CYD ändern
+# Haltestellen und Routen für ESP32/CYD einstellen
 
-Das Profil `hvv-cyd` ist ein eigenständiges System: Das CYD fragt Geofox direkt
-ab, filtert die fest eingetragenen Haltestellen und zeigt die Abfahrten an.
-Es braucht dafür weder einen Raspberry Pi noch Python-Backend, Weboberfläche
-oder Home Assistant. Änderungen an den Haltestellen werden in der lokalen
-ESPHome-Profilkopie gespeichert und mit einer neuen Firmware übernommen.
+Das eigenständige Profil `hvv-cyd` fragt Geofox direkt ab. Nach der einmaligen
+Aktivierung kannst du Haltestellen und Routen am Handy oder Computer im selben
+privaten WLAN ändern. Gespeicherte Einstellungen bleiben im Flash des CYD und
+überstehen Neustarts. Ein Pi, Home Assistant, Cloud-Dienst oder Firmware-Upload
+für normale Änderungen ist nicht erforderlich.
 
-## Eine Haltestelle eintragen
+## Im Browser konfigurieren
+
+Voraussetzung: Führe zuerst die [CYD-Ersteinrichtung](esp32-setup.md#schnellstart-für-windows-cyd-einrichten-und-flashen)
+aus. Dabei entstehen das private `esphome/secrets.yaml` und das lokale Profil
+`esphome/hvv-cyd.local.yaml`. Die Seite bleibt deaktiviert, bis du das folgende
+Webpasswort ergänzt und die Firmware erneut überträgst.
+
+- **Benutzername** `cyd`
+- **Passwort** der selbst gewählte Wert von `cyd_web_password` in
+  `esphome/secrets.yaml`. Es gibt kein Standardpasswort.
+
+1. Lege in deiner privaten Datei `esphome/secrets.yaml` einen neuen Eintrag
+   `cyd_web_password` mit einem eigenen zufälligen Passwort aus 16 bis 64
+   ASCII-Buchstaben (A–Z, a–z) und Ziffern an. Ersetze im Beispiel den
+   Platzhalter durch dein Passwort. Dieses Webpasswort ist getrennt vom
+   WLAN-Passwort und den Geofox-Zugangsdaten.
+
+   ```yaml
+   cyd_web_password: "DEIN_EIGENES_PASSWORT"
+   ```
+
+2. Ergänze unter dem vorhandenen Abschnitt `substitutions:` in
+   `esphome/hvv-cyd.local.yaml` den Verweis auf das Passwort.
+
+   ```yaml
+   substitutions:
+     hvv_cyd_web_password: !secret cyd_web_password
+   ```
+
+   Baue und übertrage die Firmware mit dem üblichen
+   [CYD-Updateablauf](esp32-setup.md#firmware-aktualisieren). Das ist einmal
+   zum Einschalten der Webseite und bei jeder Passwortänderung nötig. Ohne
+   diese Einstellung bleibt der Webzugang deaktiviert.
+3. Verbinde dein Handy oder deinen Computer mit demselben privaten WLAN wie das
+   CYD. Öffne `http://hvv-cyd.local:8080` oder `http://<CYD-IPv4-Adresse>:8080`
+   (zum Beispiel `http://192.168.1.50:8080`). Melde dich mit Benutzername
+   `cyd` und dem Webpasswort aus `secrets.yaml` an. IPv6-Verbindungen werden
+   abgewiesen. Verwende keine Router-Portfreigabe und keinen öffentlichen
+   Tunnel.
+4. Klicke auf **Haltestelle hinzufügen**, suche den Namen und wähle den Treffer
+   mit dem richtigen Ort. Bei gleichnamigen Haltestellen musst du den Ort
+   ausdrücklich auswählen. Offizieller Name, Ort und Geofox-Kennung werden aus
+   dem Treffer übernommen; eine Kennung musst du nicht selbst suchen.
+5. Das **Anzeige-Kürzel** ist optional: lasse es leer oder trage bis zu drei
+   Buchstaben/Ziffern ein, die neben den Abfahrten erscheinen sollen, z. B.
+   `AL`. Klicke auf **Verfügbare Linien laden** und wähle eine Linie. Wähle
+   dann den Filter **Richtung**, um einen Linienast auszuwählen, oder
+   **Zielstation**, um Fahrten zu einem bestimmten Halt zu filtern. Jede Route
+   enthält genau eine Linie und genau einen Filter. Mit **Route hinzufügen**
+   und **Haltestelle hinzufügen** legst du weitere Einträge an. Möglich sind
+   bis zu vier Haltestellen mit je acht Routen. Die Hilfetexte erklären jedes
+   Eingabefeld.
+6. Klicke auf **Speichern**. Während des Schreibens zeigt die Seite den Status
+   an. Erst **Gespeichert** bestätigt die Übernahme. Bei einem Fehler bleiben
+   deine Eingaben im Formular; prüfe das WLAN und klicke erneut auf
+   **Speichern**. Bei einer Geofox-Wartezeit wird **Wiederholen** nach Ablauf
+   der angezeigten Pause freigeschaltet. Prüfe danach die Abfahrten am CYD.
+
+Die Seite zeigt Geofox-Kennungen und technische Antworten nicht an.
+Geofox-Zugangsdaten bleiben in der Firmware. Das CYD spricht Geofox direkt
+über HTTPS mit Zertifikatsprüfung an. Suchanfragen werden gebündelt und
+nacheinander gesendet. Der Gerätezugriff ist auf private IPv4-Adressen im
+selben WLAN-Subnetz beschränkt; native IPv6-Verbindungen werden abgewiesen.
+Basic-Auth über HTTP schützt nicht gegen Mitlesen in einem nicht
+vertrauenswürdigen WLAN. Verwende daher nur dein privates WLAN ohne
+Gastnetz-Weiterleitung, Portfreigabe oder Tunnel.
+
+Ein bisheriges YAML-Profil wird beim ersten Öffnen als Ausgangspunkt angezeigt.
+Haltestellen und Kürzel bleiben erhalten; für jede Route wählst du Linie und
+Filter einmal aus den aktuellen Geofox-Vorschlägen neu aus. Beim ersten
+bestätigten **Speichern** schreibt das Gerät die Auswahl dauerhaft in seinen
+Flash. Danach hat diese gespeicherte Auswahl Vorrang vor
+`hvv_stations_json`. Das YAML-Profil bleibt als Ersteinrichtungs- und
+Wiederherstellungsweg verfügbar. Entfernst du die Passwort-Substitution und
+überträgst die Firmware erneut, ist die Webseite aus und das Gerät zeigt wieder
+die YAML-Startwerte. Der gespeicherte Satz bleibt im Gerätespeicher, wird bei
+deaktiviertem Webzugang aber nicht geladen. Aktivierst du die Seite später
+erneut, wird der letzte gespeicherte Satz wieder übernommen.
+
+## Eine Haltestelle eintragen (YAML)
 
 Für die erste Einrichtung kannst du die mitgelieferten Haltestellen zum Testen
 verwenden. Für eine eigene Haltestelle brauchst du ihre Geofox-Kennung. Das ist
@@ -43,7 +122,7 @@ Das Setup erzeugt `esphome/hvv-cyd.local.yaml`. Diese Datei wird von Git
 ignoriert und bleibt bei Updates erhalten. Darin liegt `hvv_stations_json` als
 JSON-Array. Die Firmware kann höchstens vier Haltestellen und fünf Abfahrten
 anzeigen. Eine Haltestelle benötigt einen verifizierten Geofox-Schlüssel wie
-`Master:82015`; die Firmware kann keine Haltestellensuche über Namen ausführen.
+`Master:82015`, den du im YAML-Profil direkt einträgst.
 Linien- und Zielfilter stehen unter `routes`. Eine leere `routes`-Liste zeigt
 alle Geofox-Abfahrten dieser Haltestelle. Das `label` ist das ein- bis
 dreibuchstabige Kürzel auf dem Display.

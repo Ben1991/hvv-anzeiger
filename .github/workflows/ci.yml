@@ -71,6 +71,8 @@ jobs:
           /tmp/test-board /tmp/hvv-snapshot.json
           g++ -std=c++17 -Wall -Wextra -Werror -I tests/firmware -I /tmp/arduinojson/src tests/firmware/test_geofox.cpp -o /tmp/test-geofox
           /tmp/test-geofox
+          g++ -std=c++17 -Wall -Wextra -Werror -I /tmp/arduinojson/src tests/firmware/test_cyd_config.cpp -o /tmp/test-cyd-config
+          /tmp/test-cyd-config
           python tests/firmware/visual_board.py /tmp/arduinojson/src --output /tmp/hvv-visual --check-esphome-fonts
       - name: Upload ESP32 visual comparison
         if: always() && matrix.firmware == 'hvv-display.yaml'

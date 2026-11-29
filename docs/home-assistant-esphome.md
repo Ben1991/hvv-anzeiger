@@ -9,9 +9,10 @@ Backend des anderen.
 - **Pi+ILI:** Python-Backend, Geofox-Zugang, Weboberfläche, Konfiguration,
   Sicherungen und Displayausgabe auf dem Pi. HA kann das Backend optional über
   die benutzerdefinierte, mDNS-entdeckbare Pi-Integration konsumieren.
-- **ESP32+CYD:** schlanke ESPHome-Firmware mit direktem Geofox-Abruf,
-  festgelegten Stationen und lokaler Displayausgabe. Keine Pi-Abhängigkeit,
-  keine Weboberfläche und kein Home Assistant für den Anzeigebetrieb.
+- **ESP32+CYD:** ESPHome-Firmware mit direktem Geofox-Abruf und lokaler
+  Displayausgabe. Haltestellen und Routen lassen sich auf dem eigenständigen
+  `hvv-cyd` über die [optionale lokale Konfigurationsseite](esp32-stations.md#im-browser-konfigurieren)
+  verwalten.
 - HA erkennt das CYD über die integrierte ESPHome-Integration und empfängt
   Abfahrten, Status und Steuerungen über die verschlüsselte native API.
 - Für beide Systeme getrennte Konfiguration und Geheimnisse; nur das

@@ -2,6 +2,7 @@ include Dockerfile compose.yaml .dockerignore
 recursive-include docs *.md
 recursive-include home-assistant *.yaml
 recursive-include esphome *.yaml *.h
+recursive-include esphome/components/hvv_cyd *.cpp *.py
 recursive-include scripts *.py
 recursive-include tests/firmware *.cpp *.h *.py
 prune esphome/.esphome
