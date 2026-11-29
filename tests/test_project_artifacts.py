@@ -185,6 +185,12 @@ class ProjectArtifactTest(unittest.TestCase):
         pr_template = (
             ROOT / ".github" / "pull_request_template.md"
         ).read_text(encoding="utf-8")
+        ci_workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+            encoding="utf-8"
+        )
+        cla_checker = (ROOT / "scripts" / "verify_contributor_cla.py").read_text(
+            encoding="utf-8"
+        )
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         codeowners = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
         project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
@@ -205,6 +211,13 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("later updates to your contribution", cla)
         self.assertIn("CLA.md Version 1.0", pr_template)
         self.assertIn("diesem PR", pr_template)
+        self.assertIn("contributor-license", ci_workflow)
+        self.assertIn("needs: [tests, contributor-license]", ci_workflow)
+        self.assertIn("issues: read", ci_workflow)
+        self.assertIn("pull-requests: read", ci_workflow)
+        self.assertIn("GITHUB_TOKEN", cla_checker)
+        self.assertIn("missing_acceptances", cla_checker)
+        self.assertIn("github_username_from_email", cla_checker)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(

@@ -27,9 +27,11 @@ To accept, comment on the pull request from your own GitHub account with:
 > I have read and agree to CLA.md version 1.0, including for my copyrightable contributions in this pull request and later updates to them. My GitHub account is @USERNAME, and I confirm that I am authorized to grant the rights described in it.
 
 Replace `@USERNAME` with your account name. Every co-author of submitted
-copyrightable work must accept separately. Maintainers should verify each
-acceptance before merging. If this agreement is materially revised, a new
-acceptance is required for later contributions.
+copyrightable work must accept separately. A CI check verifies the current CLA
+version, the required acceptance wording, and that the comment comes from the
+contributor's own GitHub account. Maintainers should verify each acceptance
+before merging. If this agreement is materially revised, a new acceptance is
+required for later contributions.
 
 ## Copyright and license grant
 

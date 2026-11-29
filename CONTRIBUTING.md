@@ -58,7 +58,11 @@ werden dadurch nicht rückwirkend erfasst; für sie wäre eine gesonderte
 Vereinbarung nötig. Issues, Featurewünsche, Diskussionen und Code-Reviews ohne
 urheberrechtlich schützbares Werk erfordern keine CLA. Bei mehreren Autorinnen
 oder Autoren muss jede Person die Annahme von ihrem eigenen GitHub-Konto
-abgeben. Maintainer prüfen alle Annahmen vor dem Merge.
+abgeben. Ein CI-Schritt prüft die CLA-Version, den Wortlaut, den GitHub-Account
+und alle erkennbaren Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet
+werden können, müssen Commit-E-Mail-Adressen mit GitHub verknüpft sein; für
+Co-Autor-Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Maintainer
+prüfen alle Annahmen vor dem Merge.
 
 ## Lokale Prüfung
 
