@@ -49,6 +49,11 @@ Release-Regeln haben Vorrang.
   Beiträge außerhalb dieses PRs werden nicht rückwirkend erfasst.
   Issue-Berichte und Featurewünsche ohne schützbares Werk benötigen keine
   Zustimmung.
+- Führe die CLA-Prüfung nur aus dem vertrauenswürdigen Basis-Commit über
+  `pull_request_target` aus. Checkout von PR-Dateien, Ausführung von PR-Code
+  oder Auswertung eines PR-eigenen Prüfers für die Annahmeentscheidung sind
+  unzulässig. Der Branch-Schutz muss den Status `Contributor CLA agreement`
+  verpflichtend verlangen.
 
 ## Geräte- und Installationskompatibilität
 

@@ -330,13 +330,21 @@ def main() -> int:
     return 0
 
 
-def latest_ci_run_for_sha(runs: dict[str, Any], head_sha: str) -> dict[str, Any] | None:
-    """Select the newest CI workflow run for exactly the PR head commit."""
-    matching = [
-        run
-        for run in runs.get("workflow_runs", [])
-        if run.get("event") == "pull_request" and run.get("head_sha") == head_sha
-    ]
+def latest_cla_run_for_pr(
+    runs: dict[str, Any], pull_number: int, head_sha: str
+) -> dict[str, Any] | None:
+    """Select the newest trusted CLA workflow run for this PR head SHA."""
+    matching = []
+    for run in runs.get("workflow_runs", []):
+        if run.get("event") != "pull_request_target":
+            continue
+        associated = run.get("pull_requests") or []
+        if any(
+            item.get("number") == pull_number
+            and (item.get("head") or {}).get("sha") == head_sha
+            for item in associated
+        ):
+            matching.append(run)
     return max(matching, key=lambda run: str(run.get("created_at", "")), default=None)
 
 
@@ -402,19 +410,23 @@ def recheck_after_comment() -> int:
         if not head_sha:
             raise ValueError("GitHub did not provide the pull request head SHA.")
         runs_path = (
-            f"/repos/{repo_path}/actions/workflows/ci.yml/runs"
-            f"?head_sha={head_sha}&event=pull_request&per_page=100"
+            f"/repos/{repo_path}/actions/workflows/contributor-cla.yml/runs"
+            "?event=pull_request_target&per_page=100"
         )
         runs_data = github_api_json(runs_path, token)
-        run = latest_ci_run_for_sha(runs_data, head_sha)
+        run = latest_cla_run_for_pr(runs_data, number, head_sha)
         if run is None:
-            raise ValueError("No CI run was found for the current pull request head.")
+            print(
+                "No trusted CLA workflow run exists for this PR head yet; "
+                "no rerun needed."
+            )
+            return 0
         for _ in range(40):
             if run.get("status") == "completed":
                 break
             time.sleep(15)
             runs_data = github_api_json(runs_path, token)
-            run = latest_ci_run_for_sha(runs_data, head_sha)
+            run = latest_cla_run_for_pr(runs_data, number, head_sha)
             if run is None:
                 raise ValueError(
                     "The current-head CI run disappeared before completion."

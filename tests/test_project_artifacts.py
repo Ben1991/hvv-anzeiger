@@ -191,6 +191,9 @@ class ProjectArtifactTest(unittest.TestCase):
         cla_recheck_workflow = (
             ROOT / ".github" / "workflows" / "cla-comment-recheck.yml"
         ).read_text(encoding="utf-8")
+        trusted_cla_workflow = (
+            ROOT / ".github" / "workflows" / "contributor-cla.yml"
+        ).read_text(encoding="utf-8")
         cla_checker = (ROOT / "scripts" / "verify_contributor_cla.py").read_text(
             encoding="utf-8"
         )
@@ -214,17 +217,19 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("later updates to your contribution", cla)
         self.assertIn("CLA.md Version 1.0", pr_template)
         self.assertIn("diesem PR", pr_template)
-        self.assertIn("contributor-license", ci_workflow)
-        self.assertIn("needs: [tests, contributor-license]", ci_workflow)
-        self.assertIn("issues: read", ci_workflow)
-        self.assertIn("pull-requests: read", ci_workflow)
+        self.assertNotIn("verify_contributor_cla.py", ci_workflow)
+        self.assertIn("Contributor CLA agreement", trusted_cla_workflow)
+        self.assertIn("pull_request_target", trusted_cla_workflow)
+        self.assertIn("github.event.pull_request.base.sha", trusted_cla_workflow)
+        self.assertIn("issues: read", trusted_cla_workflow)
+        self.assertIn("pull-requests: read", trusted_cla_workflow)
         self.assertIn("GITHUB_TOKEN", cla_checker)
         self.assertIn("missing_acceptances", cla_checker)
         self.assertIn("github_username_from_email", cla_checker)
         self.assertIn('CLA_RIGHTS_HOLDER = "Ben1991"', cla_checker)
         self.assertIn("verify_commit_count", cla_checker)
         self.assertIn("is_verified_dependabot_update", cla_checker)
-        self.assertIn("latest_ci_run_for_sha", cla_checker)
+        self.assertIn("latest_cla_run_for_pr", cla_checker)
         self.assertIn("issue_comment:", cla_recheck_workflow)
         self.assertIn("actions: write", cla_recheck_workflow)
         self.assertIn("--recheck-comment", cla_recheck_workflow)

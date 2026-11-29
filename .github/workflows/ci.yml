@@ -155,46 +155,22 @@ jobs:
       - name: Render display preview on primary version
         run: hvv-preview /tmp/hvv-anzeiger-preview.png
 
-  contributor-license:
-    name: Contributor CLA agreement
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: read
-      pull-requests: read
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Verify contributor CLA acceptance
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: python scripts/verify_contributor_cla.py
-
   required-python-status:
-    # Required by main branch protection; gates the Python matrix and PR CLA check.
+    # Required by main branch protection; actual tests run on Python 3.13 and 3.15.2 above.
     name: Python 3.11 tests and quality
-    needs: [tests, contributor-license]
+    needs: tests
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require test matrix and contributor CLA
+      - name: Require supported Python test matrix
         env:
           TESTS_RESULT: ${{ needs.tests.result }}
-          CLA_RESULT: ${{ needs.contributor-license.result }}
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [[ "$TESTS_RESULT" != "success" ]]; then
             echo "Python test matrix did not pass: $TESTS_RESULT"
             exit 1
           fi
-          if [[ "$EVENT_NAME" == "pull_request" && "$CLA_RESULT" != "success" ]]; then
-            echo "Contributor CLA check did not pass: $CLA_RESULT"
-            exit 1
-          fi
-          echo "Python 3.13 and 3.15.2 tests and required checks passed."
+          echo "Python 3.13 and 3.15.2 tests and quality checks passed."
 
   shell:
     name: Shell installer

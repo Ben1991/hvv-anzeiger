@@ -60,9 +60,11 @@ urheberrechtlich schützbares Werk erfordern keine CLA. Bei mehreren Autorinnen
 oder Autoren muss jede Person die Annahme von ihrem eigenen GitHub-Konto
 abgeben. `Ben1991` muss als Rechteinhaber keine Lizenz an sich selbst erteilen;
 CI nimmt daher nur seine eigenen Beiträge von der Zustimmung aus. Andere
-Mitwirkende müssen zustimmen, auch wenn `Ben1991` den PR eröffnet hat. Der
-CI-Schritt prüft die CLA-Version, den Wortlaut, den GitHub-Account und alle
-erkennbaren Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet werden
+Mitwirkende müssen zustimmen, auch wenn `Ben1991` den PR eröffnet hat. Ein
+separater `pull_request_target`-Workflow prüft CLA und Annahmen aus dem
+vertrauenswürdigen Basis-Commit; PR-Code wird in diesem Workflow nicht
+ausgeführt. Er prüft CLA-Version, Wortlaut, GitHub-Konto und alle erkennbaren
+Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet werden
 können, müssen Commit-E-Mail-Adressen mit GitHub verknüpft sein; für Co-Autor-
 Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Verifizierte Dependabot-
 PRs von `dependabot[bot]` auf einem `dependabot/`-Branch ohne menschliche Co-

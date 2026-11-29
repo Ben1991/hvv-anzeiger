@@ -16,7 +16,7 @@ from scripts.verify_contributor_cla import (
     current_cla_version,
     github_username_from_email,
     is_verified_dependabot_update,
-    latest_ci_run_for_sha,
+    latest_cla_run_for_pr,
     missing_acceptances,
     verify_commit_count,
 )
@@ -151,31 +151,31 @@ class ContributorCLATest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "capped at 250"):
             verify_commit_count(251, 250)
 
-    def test_latest_ci_run_matches_exact_pr_head(self) -> None:
+    def test_latest_cla_run_matches_pr_number_and_head_sha(self) -> None:
         runs = {
             "workflow_runs": [
                 {
                     "id": 1,
-                    "event": "pull_request",
-                    "head_sha": "old",
+                    "event": "pull_request_target",
                     "created_at": "2026-01-01",
+                    "pull_requests": [{"number": 145, "head": {"sha": "old"}}],
                 },
                 {
                     "id": 2,
-                    "event": "pull_request",
-                    "head_sha": "head",
+                    "event": "pull_request_target",
                     "created_at": "2026-01-02",
+                    "pull_requests": [{"number": 145, "head": {"sha": "head"}}],
                 },
                 {
                     "id": 3,
-                    "event": "push",
-                    "head_sha": "head",
+                    "event": "pull_request_target",
                     "created_at": "2026-01-03",
+                    "pull_requests": [{"number": 144, "head": {"sha": "head"}}],
                 },
             ]
         }
-        self.assertEqual(latest_ci_run_for_sha(runs, "head")["id"], 2)
-        self.assertIsNone(latest_ci_run_for_sha(runs, "missing"))
+        self.assertEqual(latest_cla_run_for_pr(runs, 145, "head")["id"], 2)
+        self.assertIsNone(latest_cla_run_for_pr(runs, 145, "missing"))
 
     def test_maps_github_noreply_addresses_only(self) -> None:
         self.assertEqual(

@@ -29,7 +29,9 @@ To accept, comment on the pull request from your own GitHub account with:
 Replace `@USERNAME` with your account name. Every co-author of submitted
 copyrightable work must accept separately. A CI check verifies the current CLA
 version, the required acceptance wording, and that the comment comes from the
-contributor's own GitHub account. Verified Dependabot updates are exempt from
+contributor's own GitHub account. The verifier and CLA are loaded only from the
+trusted base commit; PR-submitted code is never executed by that workflow.
+Verified Dependabot updates are exempt from
 human assent when the PR and every commit are authored by the Dependabot bot.
 When the final required contributor posts a valid assent, a separate workflow
 reruns failed CI jobs for the same PR head. Maintainers should verify each
