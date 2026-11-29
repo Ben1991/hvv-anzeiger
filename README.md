@@ -108,6 +108,7 @@ Du kannst außerdem ein
 - [Sicherheitshinweise](SECURITY.md)
 - [Aktuelle Versionen und Änderungen](https://github.com/Ben1991/hvv-anzeiger/releases)
 - [Mitwirken am Projekt](CONTRIBUTING.md)
+- [Projekt unterstützen](https://ko-fi.com/U3D523YISZ)
 
 Das Projekt ist unabhängig und kein offizielles Angebot des hvv, der HOCHBAHN
 oder Geofox. Fahrplandaten und Prognosen können unvollständig sein oder sich

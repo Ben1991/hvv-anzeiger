@@ -52,28 +52,15 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertEqual(
             headings,
             [
-                "## Hier anfangen",
-                "## Inhalt",
-                "## Geofox-Zugang beantragen",
-                "## Raspberry Pi mit ILI-Display einrichten",
-                "## ESP32 Schritt für Schritt",
-                "## Home Assistant optional einrichten",
-                "## Wieso gibt es dieses Projekt?",
-                "## Und wie funktioniert es?",
-                "## Plattformen und gemeinsame Funktionen",
-                "## Funktionen",
-                "## Praxisbeispiel",
-                "## Vorkonfigurierte Anzeige",
-                "## Konfigurieren",
-                "## Betrieb und Updates",
-                "## Fehlerverhalten und Diagnose",
-                "## Ressourcen- und Stromverbrauch",
-                "## Sicherheit und Datenschutz",
-                "## Projektentwicklung",
-                "## Grenzen",
-                "## Release Notes",
-                "## Haftungsausschluss",
-                "## Lizenz und Unterstützung",
+                "## Welche Variante passt zu mir?",
+                "## Was zeigt die Anzeige?",
+                "## Was brauche ich?",
+                "## Einrichten",
+                "## Haltestellen ändern und Updates installieren",
+                "## Passwort und Datenschutz",
+                "## Wenn etwas nicht klappt",
+                "## Weitere Informationen",
+                "## Lizenz",
             ],
         )
         self.assertIn(
@@ -81,34 +68,35 @@ class ProjectArtifactTest(unittest.TestCase):
             readme,
         )
 
-    def test_readme_screenshot_exists_with_display_dimensions(self) -> None:
+    def test_complete_guide_screenshot_exists_with_display_dimensions(self) -> None:
         screenshot = ROOT / "docs" / "hvv-anzeiger-preview.png"
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("docs/hvv-anzeiger-preview.png", readme)
+        guide = (ROOT / "docs" / "complete-guide.md").read_text(encoding="utf-8")
+        self.assertIn("../docs/hvv-anzeiger-preview.png", guide)
         with Image.open(screenshot) as image:
             self.assertEqual(image.size, (320, 240))
 
     def test_readme_documents_geofox_access_and_project_support(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("https://gti.geofox.de/", readme)
+        guide = (ROOT / "docs" / "complete-guide.md").read_text(encoding="utf-8")
+        self.assertIn("https://gti.geofox.de/", guide)
         self.assertIn(
             "https://www.hvv.de/de/fahrplaene/abruf-fahrplaninfos/datenabruf",
             readme,
         )
-        self.assertIn("Der Antrag erfolgt so:", readme)
-        self.assertIn("Eine mögliche Beschreibung für den Antrag:", readme)
-        self.assertIn("Die HOCHBAHN stellt die GTI-Schnittstelle", readme)
+        self.assertIn("Der Antrag erfolgt so:", guide)
+        self.assertIn("Eine mögliche Beschreibung für den Antrag:", guide)
+        self.assertIn("Die HOCHBAHN stellt die GTI-Schnittstelle", guide)
         self.assertNotIn(
             "Geofox beziehungsweise die Schnittstelle wird von der HBT",
-            readme,
+            guide,
         )
-        self.assertIn("https://gti.geofox.de/html/GTIHandbuch_p.html", readme)
-        self.assertIn("https://ko-fi.com/bema1991", readme)
-        self.assertIn("## Haftungsausschluss", readme)
-        self.assertIn("keine Rechtsberatung", readme)
+        self.assertIn("https://gti.geofox.de/html/GTIHandbuch_p.html", guide)
+        self.assertIn("https://ko-fi.com/U3D523YISZ", readme)
+        self.assertIn("## Haftungsausschluss", guide)
+        self.assertIn("keine Rechtsberatung", guide)
 
-    def test_readme_defines_supported_os_and_raspberry_pi_models(self) -> None:
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    def test_complete_guide_defines_supported_os_and_raspberry_pi_models(self) -> None:
+        readme = (ROOT / "docs" / "complete-guide.md").read_text(encoding="utf-8")
         installer = (ROOT / "install.sh").read_text(encoding="utf-8")
 
         for expected in (
@@ -174,8 +162,8 @@ class ProjectArtifactTest(unittest.TestCase):
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         codeowners = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
-        self.assertIn("[SECURITY.md](SECURITY.md)", readme)
-        self.assertIn("[CONTRIBUTING.md](CONTRIBUTING.md)", readme)
+        self.assertIn("](SECURITY.md)", readme)
+        self.assertIn("](CONTRIBUTING.md)", readme)
         self.assertIn("/security/advisories/new", security)
         self.assertIn("Keine echten Geofox-Zugangsdaten", security)
         self.assertIn("Pull Request", contributing)
@@ -184,7 +172,7 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("GPL-3.0-only", contributing)
         self.assertIn("GNU GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3, 29 June 2007", license_text)
-        self.assertIn("[GNU General Public License Version 3](LICENSE)", readme)
+        self.assertIn("[GPL-3.0-only-Lizenz](LICENSE)", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
 
     def test_pull_request_template_covers_review_context(self) -> None:
@@ -376,8 +364,8 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("--property=Restart", diagnostic)
         self.assertIn("WatchdogUSec", diagnostic)
 
-    def test_readme_documents_every_example_configuration_field(self) -> None:
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    def test_complete_guide_documents_every_example_configuration_field(self) -> None:
+        readme = (ROOT / "docs" / "complete-guide.md").read_text(encoding="utf-8")
         config = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
         fields = [
             *(f"api.{field}" for field in config["api"]),
@@ -396,7 +384,7 @@ class ProjectArtifactTest(unittest.TestCase):
     def test_readme_documents_cyd_firmware_flash_steps(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-        self.assertIn("ESP32 Schritt für Schritt", readme)
+        self.assertIn("ESP32 + CYD", readme)
         guide = (ROOT / "docs" / "esp32-setup.md").read_text(encoding="utf-8")
         self.assertIn("scripts\\setup-esphome.ps1 -Profile hvv-cyd", guide)
         self.assertIn("scripts\\setup-esphome.ps1 -Profile hvv-cyd -Flash", guide)
