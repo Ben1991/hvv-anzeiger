@@ -431,7 +431,7 @@ async function loadAppInfo() {
     if (!response.ok) return;
     const data = await response.json();
     const version = data.meta && data.meta.version;
-    if (typeof version === 'string' && /^\\d+\\.\\d+\\.\\d+$/.test(version))
+    if (typeof version === 'string')
       byId('app-version').textContent = version;
   } catch {}
 }
