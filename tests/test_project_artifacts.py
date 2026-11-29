@@ -211,6 +211,15 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("{{HVV_VERSION}}", firmware_page)
         self.assertIn('target="_blank" rel="noopener noreferrer"', firmware_page)
         self.assertIn("Free for personal use only", firmware_page)
+        pi_renderer = (ROOT / "hvv_display" / "render.py").read_text(
+            encoding="utf-8"
+        )
+        cyd_renderer = (ROOT / "esphome" / "hvv_board.h").read_text(
+            encoding="utf-8"
+        )
+        for physical_renderer in (pi_renderer, cyd_renderer):
+            self.assertNotIn("{{HVV_VERSION}}", physical_renderer)
+            self.assertNotIn("Free for personal use only", physical_renderer)
 
     def test_pull_request_template_covers_review_context(self) -> None:
         template = (ROOT / ".github" / "pull_request_template.md").read_text(
