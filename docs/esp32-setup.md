@@ -7,6 +7,26 @@ dafür nicht erforderlich. Codex und Home Assistant sind optional.
 Wenn du stattdessen einen Raspberry Pi mit einem separaten ILI9341-Display
 hast, folge der [Pi-Anleitung](../README.md#welche-variante-passt-zu-mir).
 
+## Was du für das CYD brauchst
+
+- **CYD-Board:** Empfohlen ist das [ESP32-2432S028 mit integriertem 2,8-Zoll-
+  Display (Affiliate-Link)](https://link.amazon/B05zqAOgp). Die Anleitung ist
+  auf die Dual-USB-Version mit ILI9342 und 320 × 240 Pixeln ausgelegt. Andere
+  Boardrevisionen können einen anderen Displaycontroller haben und zusätzliche
+  Einstellungen erfordern.
+- **USB-Datenkabel:** Du brauchst es für die erste Einrichtung am Computer.
+  Es muss Daten übertragen können; ein reines Ladekabel funktioniert nicht.
+  Prüfe den benötigten Steckertyp und den Lieferumfang des Boards.
+- **USB-Netzteil:** Für den späteren Betrieb eignet sich der
+  [USB-Ladeadapter (Affiliate-Link)](https://link.amazon/B06zFO9fd). Prüfe bei
+  anderen Angeboten, ob ein passendes Kabel enthalten ist.
+- **WLAN und Geofox-Zugang:** Das CYD braucht ein 2,4-GHz-WLAN sowie deine
+  Geofox Application-ID und dein Geofox-Passwort.
+
+> **Affiliate-Hinweis:** Als Amazon-Partner verdiene ich an qualifizierten
+> Verkäufen. Bei einem Einkauf über die gekennzeichneten Links kann ich eine
+> Provision erhalten; für dich entstehen dadurch keine zusätzlichen Kosten.
+
 ## Schnellstart für Windows: CYD einrichten und flashen
 
 Dieser Ablauf ist für das **2,8-Zoll-CYD ESP32-2432S028 mit 320×240 Pixeln im
