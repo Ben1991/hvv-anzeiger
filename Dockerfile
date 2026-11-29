@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir --require-hashes --requirement /tmp/requirements-
     && groupadd --gid 10001 hvv \
     && useradd --uid 10001 --gid 10001 --create-home hvv
 COPY hvv_display /app/hvv_display
+COPY esphome/VERSION /app/esphome/VERSION
 USER hvv
 EXPOSE 8080
 ENV HVV_CONFIG=/data/config.json \
