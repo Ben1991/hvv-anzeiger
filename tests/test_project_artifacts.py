@@ -169,10 +169,13 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("Pull Request", contributing)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
-        self.assertIn("GPL-3.0-only", contributing)
+        self.assertIn("GPL-3.0-only WITH LicenseRef-Commons-Clause-v1.0", contributing)
         self.assertIn("GNU GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3, 29 June 2007", license_text)
-        self.assertIn("[GPL-3.0-only-Lizenz](LICENSE)", readme)
+        self.assertIn("Commons Clause License Condition v1.0", license_text)
+        self.assertIn("## Lizenz & Nutzungsbedingungen", readme)
+        self.assertIn("Source Available", readme)
+        self.assertIn("Featurewünsche als Issue", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
 
     def test_pull_request_template_covers_review_context(self) -> None:

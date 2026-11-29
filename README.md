@@ -5,7 +5,7 @@ Raspberry Pi mit separatem Display oder als kompaktes ESP32-Gerät mit
 integriertem Display (CYD). Die Anzeige läuft bei dir zu Hause und lässt sich
 an deine Haltestellen anpassen.
 
-[![Lizenz: GPL-3.0-only](https://img.shields.io/badge/Lizenz-GPL--3.0--only-blue.svg)](LICENSE)
+[![Lizenz: GPLv3 + Commons Clause](https://img.shields.io/badge/Lizenz-GPLv3%20%2B%20Commons%20Clause-blue.svg)](LICENSE)
 [![CI](https://github.com/Ben1991/hvv-anzeiger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ben1991/hvv-anzeiger/actions/workflows/ci.yml)
 
 ## Welche Variante passt zu mir?
@@ -115,6 +115,21 @@ oder Geofox. Fahrplandaten und Prognosen können unvollständig sein oder sich
 ändern. Beachte die Nutzungsbedingungen des hvv, besonders wenn du die
 Anzeige anderen Personen zugänglich machst.
 
-## Lizenz
+## Lizenz & Nutzungsbedingungen
 
-Der HVV-Anzeiger ist unter der [GPL-3.0-only-Lizenz](LICENSE) veröffentlicht.
+Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der **Commons Clause (v1.0)** (*Source Available*).
+
+* **Privat & DIY (erlaubt):** Du darfst den Code kostenlos herunterladen, für dich anpassen, auf deinen eigenen Raspberry Pi spielen und das Projekt für private Zwecke nachbauen sowie mit anderen teilen.
+* **Kommerzielle Nutzung durch Dritte (verboten):** Ohne ausdrückliche schriftliche Genehmigung des Autors ist es untersagt, diese Software oder abgeleitete Versionen zu verkaufen, als kostenpflichtigen Dienst anzubieten oder fertig bespielte Hardware-Geräte mit dieser Software kommerziell zu vertreiben.
+* **Rechte des Autors:** Die kommerziellen Rechte am Projekt verbleiben beim ursprünglichen Autor (`Ben1991`). Der Autor behält sich vor, das Projekt selbst kommerziell zu vertreiben oder gesonderte kommerzielle Lizenzen zu vergeben.
+
+Bei Interesse an einer kommerziellen Lizenz kontaktiere mich bitte direkt über GitHub.
+
+Ich freue mich, wenn du den HVV-Anzeiger privat nutzt, an deine Bedürfnisse
+anpasst und mit anderen teilst. Ich habe die Lizenz angepasst, damit diese
+private Nutzung kostenlos bleibt und zugleich klar geregelt ist, dass Dritte
+die Arbeit nicht ohne meine Zustimmung kommerziell verwerten. So kann ich
+kommerzielle Anfragen selbst entscheiden und bei passenden Vereinbarungen auch
+Zeit und Mittel für Pflege und Weiterentwicklung sichern. An Code mitzuarbeiten,
+Fehler oder Featurewünsche als Issue zu melden und auch nur einen kleinen Teil
+beizusteuern bleibt ausdrücklich willkommen.
