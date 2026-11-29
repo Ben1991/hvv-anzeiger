@@ -207,7 +207,8 @@ class ProjectArtifactTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn('"/api/info"', firmware_server)
         self.assertIn('meta["version"] = version_', firmware_server)
-        self.assertIn('id="app-version"', firmware_page)
+        self.assertIn("httpd_resp_send_chunk", firmware_server)
+        self.assertIn("{{HVV_VERSION}}", firmware_page)
         self.assertIn('target="_blank" rel="noopener noreferrer"', firmware_page)
         self.assertIn("Free for personal use only", firmware_page)
 
