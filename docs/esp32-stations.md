@@ -5,12 +5,29 @@ Haltestellen und Routen im Heimnetz am Smartphone oder Computer bearbeiten.
 
 ## Im Browser konfigurieren
 
+- **Benutzername** `cyd`
+- **Passwort** der selbst gewählte Wert von `cyd_web_password` in
+  `esphome/secrets.yaml`. Es gibt kein Standardpasswort.
+
 1. Lege in deiner privaten Datei `esphome/secrets.yaml` einen neuen Eintrag
    `cyd_web_password` mit einem eigenen zufälligen Passwort aus 16 bis 64
-   Buchstaben (A–Z, a–z) und Ziffern an. Verwende dieses Passwort nur für das CYD.
-2. Füge unter `substitutions:` in `esphome/hvv-cyd.local.yaml` die Zeile
-   `  hvv_cyd_web_password: !secret cyd_web_password` ein. Bau und übertrage
-   die Firmware einmalig. Ohne diese Einstellung bleibt der Webzugang aus.
+   Buchstaben (A–Z, a–z) und Ziffern an. Ersetze im Beispiel den Platzhalter
+   durch dein Passwort.
+
+   ```yaml
+   cyd_web_password: "DEIN_EIGENES_PASSWORT"
+   ```
+
+2. Ergänze unter dem vorhandenen Abschnitt `substitutions:` in
+   `esphome/hvv-cyd.local.yaml` den Verweis auf das Passwort.
+
+   ```yaml
+   substitutions:
+     hvv_cyd_web_password: !secret cyd_web_password
+   ```
+
+   Bau und übertrage die Firmware. Das ist auch nötig, wenn du das Passwort
+   später änderst. Ohne diese Einstellung bleibt der Webzugang aus.
 3. Öffne im selben WLAN-Netz `http://hvv-cyd.local:8080` oder verwende die
    lokale IPv4-Adresse mit Port `8080`. Der Benutzername lautet `cyd`.
    Gib dein neu angelegtes Webpasswort ein.

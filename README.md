@@ -504,8 +504,10 @@ verschlüsselte ESPHome-API optional zur Anzeige der Gerätesensoren nutzen.
    hilft der [Funktionscheck](docs/esp32-setup.md#4-funktion-am-gerät-prüfen).
 4. Aktiviere [die lokale Konfigurationsseite](docs/esp32-stations.md#im-browser-konfigurieren)
    einmalig per Firmware-Update. Öffne am Handy oder Computer im selben WLAN
-   `http://hvv-cyd.local:8080` und melde dich mit `cyd` und deinem Webpasswort
-   an. Suche eine Haltestelle, lade ihre Linien, wähle pro Linie eine Richtung
+   `http://hvv-cyd.local:8080`. Der Benutzername lautet `cyd`. Das Webpasswort
+   legst du in `esphome/secrets.yaml` unter `cyd_web_password` selbst fest.
+   Ohne eigenes Passwort bleibt die Seite deaktiviert.
+   Suche eine Haltestelle, lade ihre Linien, wähle pro Linie eine Richtung
    oder Zielstation und speichere. Weitere Änderungen sind direkt im Browser möglich.
 
 [Design-Prototyp für die Haltestellenverwaltung](https://id-preview--fad7dbae-eefe-486c-8f53-d21cc349bfcf.lovable.app)
