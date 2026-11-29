@@ -7,8 +7,12 @@
 
 """HVV departure display."""
 
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-__version__ = (
-    Path(__file__).resolve().parents[1] / "esphome" / "VERSION"
-).read_text(encoding="ascii").strip()
+try:
+    __version__ = version("hvv-anzeiger")
+except PackageNotFoundError:
+    __version__ = (
+        Path(__file__).resolve().parents[1] / "esphome" / "VERSION"
+    ).read_text(encoding="ascii").strip()
