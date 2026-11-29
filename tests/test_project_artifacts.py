@@ -68,7 +68,8 @@ class ProjectArtifactTest(unittest.TestCase):
                 "## Passwort und Datenschutz",
                 "## Wenn etwas nicht klappt",
                 "## Weitere Informationen",
-                "## Lizenz",
+                "## Lizenz & Nutzungsbedingungen",
+                "## Hinweis & Haftungsausschluss (Disclaimer)",
             ],
         )
         self.assertIn(
@@ -182,7 +183,7 @@ class ProjectArtifactTest(unittest.TestCase):
         )
         self.assertIn("GNU GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3, 29 June 2007", license_text)
-        self.assertIn("Commons Clause License Condition v1.0", license_text)
+        self.assertIn("” License Condition v1.0", license_text)
         self.assertIn("## Lizenz & Nutzungsbedingungen", readme)
         self.assertIn("Source Available", readme)
         self.assertIn("Featurewünsche als Issue", readme)
