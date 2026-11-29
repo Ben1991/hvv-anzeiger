@@ -40,12 +40,39 @@ vollständig ausfüllen und nicht zutreffende Punkte kurz kennzeichnen.
 
 ## Lizenz der Beiträge
 
-Das Projekt steht unter der GNU General Public License Version 3
-(`GPL-3.0-only`) in Kombination mit der Commons Clause v1.0
-(`GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0`). Neue Beiträge werden
-unter denselben Lizenzbedingungen bereitgestellt. Beitragende behalten das
-Urheberrecht an ihren eigenen Beiträgen. Für bereits angenommene Beiträge
-gelten die zum Zeitpunkt ihrer Einreichung vereinbarten Lizenzbedingungen.
+Das Projekt wird öffentlich unter der GNU GPLv3 in Kombination mit der Commons
+Clause v1.0 (`GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0`) bereitgestellt.
+Beitragende behalten das Urheberrecht an ihren
+Beiträgen. Für neue, urheberrechtlich geschützte Beiträge muss jede beitragende
+Person vor dem Merge der [CLA.md](CLA.md) ausdrücklich zustimmen. Damit erhält
+Ben1991 eine nicht ausschließliche, dauerhafte und gebührenfreie Lizenz, die
+auch die kommerzielle Nutzung sowie Unterlizenzierung umfasst. So kann der
+Autor gesonderte kommerzielle oder duale Lizenzen anbieten, ohne dass
+Beitragende ihr Copyright abtreten.
+
+Die CLA gilt grundsätzlich für nach der Zustimmung eingereichte Beiträge.
+Der Annahmekommentar muss aber ausdrücklich auch die eigenen geschützten
+Beiträge im selben PR erfassen, die bereits vor dem Kommentar eingereicht
+wurden, sowie spätere Updates dieses PRs bis zum Merge. Andere frühere Beiträge
+werden dadurch nicht rückwirkend erfasst; für sie wäre eine gesonderte
+Vereinbarung nötig. Issues, Featurewünsche, Diskussionen und Code-Reviews ohne
+urheberrechtlich schützbares Werk erfordern keine CLA. Bei mehreren Autorinnen
+oder Autoren muss jede Person die Annahme von ihrem eigenen GitHub-Konto
+abgeben. `Ben1991` muss als Rechteinhaber keine Lizenz an sich selbst erteilen;
+CI nimmt daher nur seine eigenen Beiträge von der Zustimmung aus. Andere
+Mitwirkende müssen zustimmen, auch wenn `Ben1991` den PR eröffnet hat. Ein
+separater `pull_request_target`-Workflow prüft CLA und Annahmen aus dem
+vertrauenswürdigen Basis-Commit; PR-Code wird in diesem Workflow nicht
+ausgeführt. Er prüft CLA-Version, Wortlaut, GitHub-Konto und alle erkennbaren
+Commit-Co-Autoren. Damit Autoren eindeutig zugeordnet werden
+können, müssen Commit-E-Mail-Adressen mit GitHub verknüpft sein; für Co-Autor-
+Trailer ist eine GitHub-No-Reply-Adresse erforderlich. Verifizierte Dependabot-
+PRs von `dependabot[bot]` auf einem `dependabot/`-Branch ohne menschliche Co-
+Autoren sind von der persönlichen Annahme ausgenommen. Sobald alle erforderlichen
+Annahmen im PR stehen, stößt eine separate GitHub-Actions-Workflow-Datei die
+erneute Prüfung fehlgeschlagener CI-Jobs für denselben PR-Commit automatisch an.
+Maintainer prüfen alle Annahmen vor dem Merge. PRs mit mehr als 250 Commits
+müssen zur vollständigen Autorenprüfung aufgeteilt werden.
 
 ## Lokale Prüfung
 

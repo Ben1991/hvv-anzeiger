@@ -124,10 +124,17 @@ Dieses Projekt steht unter der [**GNU GPLv3**](LICENSE) in Kombination mit der
   abgeleitete Versionen zu verkaufen, als kostenpflichtigen Dienst anzubieten
   oder fertig bespielte Hardware-Geräte mit dieser Software kommerziell zu
   vertreiben.
-* **Rechte des Autors:** Alle kommerziellen Verwertungsrechte am Projekt
-  verbleiben ausschließlich beim ursprünglichen Autor (`Ben1991`). Der Autor
-  behält sich vor, das Projekt selbst kommerziell zu vertreiben oder gesonderte
-  kommerzielle Lizenzen zu vergeben.
+* **Beiträge und kommerzielle Rechte:** Beitragende behalten das
+  Urheberrecht an ihren Beiträgen. Für neue urheberrechtlich geschützte
+  Beiträge ist vor dem Merge die Zustimmung zur [Contributor License Agreement
+  (CLA)](CLA.md) erforderlich. Der Annahmekommentar erfasst ausdrücklich auch
+  eigene geschützte Beiträge, die bereits im selben PR eingereicht wurden, und
+  spätere Updates dieses PRs. Die CLA räumt `Ben1991` eine nicht ausschließliche
+  Lizenz ein, die auch kommerzielle Nutzung und Unterlizenzierung erlaubt.
+  Frühere Beiträge außerhalb dieses PRs werden nicht rückwirkend erfasst; sie
+  benötigen eine gesonderte ausdrückliche Vereinbarung. `Ben1991` muss für
+  eigene Beiträge keine Rechte an sich selbst übertragen; der CI-Check verlangt
+  die Zustimmung nur von anderen Mitwirkenden.
 
 Bei Interesse an einer kommerziellen Lizenz kontaktiere mich bitte direkt über
 GitHub.

@@ -28,7 +28,7 @@ class ProjectArtifactTest(unittest.TestCase):
         ):
             package = runpy.run_path(str(ROOT / "hvv_display" / "__init__.py"))
 
-        self.assertEqual(package["__version__"], "3.1.1")
+        self.assertEqual(package["__version__"], "3.1.2")
 
     def test_cyd_profile_matches_supplied_2_8_inch_board(self) -> None:
         profile = (ROOT / "esphome" / "hvv-cyd.yaml").read_text(encoding="utf-8")
@@ -181,6 +181,22 @@ class ProjectArtifactTest(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+        cla = (ROOT / "CLA.md").read_text(encoding="utf-8")
+        pr_template = (
+            ROOT / ".github" / "pull_request_template.md"
+        ).read_text(encoding="utf-8")
+        ci_workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+            encoding="utf-8"
+        )
+        cla_recheck_workflow = (
+            ROOT / ".github" / "workflows" / "cla-comment-recheck.yml"
+        ).read_text(encoding="utf-8")
+        trusted_cla_workflow = (
+            ROOT / ".github" / "workflows" / "contributor-cla.yml"
+        ).read_text(encoding="utf-8")
+        cla_checker = (ROOT / "scripts" / "verify_contributor_cla.py").read_text(
+            encoding="utf-8"
+        )
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         codeowners = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
         project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
@@ -189,6 +205,34 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("/security/advisories/new", security)
         self.assertIn("Keine echten Geofox-Zugangsdaten", security)
         self.assertIn("Pull Request", contributing)
+        self.assertIn("nicht ausschließliche", contributing)
+        self.assertIn("vor dem Merge", contributing)
+        self.assertIn("nicht rückwirkend", contributing)
+        self.assertIn("sublicenses or separate", cla)
+        self.assertIn("commercial", cla)
+        self.assertIn("retain the copyright", cla)
+        self.assertIn("from your own GitHub account", cla)
+        self.assertIn("every co-author", cla.lower())
+        self.assertIn("same pull request", cla)
+        self.assertIn("later updates to your contribution", cla)
+        self.assertIn("CLA.md Version 1.0", pr_template)
+        self.assertIn("diesem PR", pr_template)
+        self.assertNotIn("verify_contributor_cla.py", ci_workflow)
+        self.assertIn("Contributor CLA agreement", trusted_cla_workflow)
+        self.assertIn("pull_request_target", trusted_cla_workflow)
+        self.assertIn("github.event.pull_request.base.sha", trusted_cla_workflow)
+        self.assertIn("issues: read", trusted_cla_workflow)
+        self.assertIn("pull-requests: read", trusted_cla_workflow)
+        self.assertIn("GITHUB_TOKEN", cla_checker)
+        self.assertIn("missing_acceptances", cla_checker)
+        self.assertIn("github_username_from_email", cla_checker)
+        self.assertIn('CLA_RIGHTS_HOLDER = "Ben1991"', cla_checker)
+        self.assertIn("verify_commit_count", cla_checker)
+        self.assertIn("is_verified_dependabot_update", cla_checker)
+        self.assertIn("latest_cla_run_for_pr", cla_checker)
+        self.assertIn("issue_comment:", cla_recheck_workflow)
+        self.assertIn("actions: write", cla_recheck_workflow)
+        self.assertIn("--recheck-comment", cla_recheck_workflow)
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(
@@ -205,7 +249,7 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("ein Anspruch auf Zugang besteht jedoch nicht", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
         version_file = ROOT / "esphome" / "VERSION"
-        self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.1")
+        self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.2")
         self.assertIn('dynamic = ["version"]', project)
         self.assertIn(
             'version = {file = ["esphome/VERSION"]}',

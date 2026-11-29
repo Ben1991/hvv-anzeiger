@@ -87,7 +87,7 @@ class WebApplicationTest(unittest.TestCase):
                     json.load(response)["meta"],
                     {
                         "app": "HVV-Anzeiger",
-                        "version": "3.1.1",
+                        "version": "3.1.2",
                         "author": "Ben1991",
                         "license": (
                             "GPLv3 + Commons Clause (Free for personal use only)"
@@ -276,7 +276,7 @@ class WebApplicationTest(unittest.TestCase):
         self.assertIn(f'name="csrf_token" value="{self.app.csrf_token}"', settings)
         self.assertIn(f'name="csrf_token" value="{self.app.csrf_token}"', dashboard)
         self.assertIn('name="web_password"', settings)
-        self.assertIn("HVV-Anzeiger 3.1.1 by Ben1991", dashboard)
+        self.assertIn("HVV-Anzeiger 3.1.2 by Ben1991", dashboard)
         self.assertIn(
             'target="_blank" rel="noopener noreferrer">GitHub</a>',
             dashboard,

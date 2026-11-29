@@ -30,17 +30,30 @@ Release-Regeln haben Vorrang.
   Beiträge zur Weiterentwicklung sind willkommen.
 - Dritte dürfen die Software, abgeleitete Versionen, kostenpflichtige Dienste
   auf ihrer Basis oder vorbespielte Hardware-Geräte nicht ohne ausdrückliche
-  schriftliche Genehmigung kommerziell anbieten. Die kommerziellen Rechte
-  verbleiben beim ursprünglichen Autor Ben1991. Behaupte keine weitergehende
-  kommerzielle Freigabe; verweise für Anfragen auf den Autor.
+  schriftliche Genehmigung kommerziell anbieten. Ben1991 kann eigene Beiträge
+  sowie Beiträge, die von der akzeptierten CLA erfasst sind, kommerziell nutzen
+  und unterlizenzieren. Beitragende behalten ihr Copyright; unterstelle keine
+  Rechteübertragung und keine rückwirkende CLA-Wirkung. Verweise für
+  kommerzielle Freigaben auf den Autor.
 - Für neu verfasste, projektinterne Quell- und Laufzeitdateien den
   Lizenzkopf aus `README.md` verwenden. Shebangs und Encoding-Deklarationen
   bleiben an erster Stelle. Bestehende Drittanbieter-Copyright- und
   Lizenzhinweise in Vendored-Dateien bleiben unverändert.
-- Beitragende behalten das Urheberrecht an eigenen Beiträgen. Unterstelle
-  weder eine Rechteübertragung noch eine rückwirkende Lizenzänderung für
-  bereits angenommene Beiträge; prüfe bei entsprechenden Änderungen die
-  bestehenden Hinweise in `CONTRIBUTING.md`.
+- Für jeden neuen, urheberrechtlich geschützten Beitrag muss die einreichende
+  Person vor dem Merge der `CLA.md` ausdrücklich zustimmen; der Kommentar muss
+  auch die eigenen geschützten Beiträge im selben PR (einschließlich früher im
+  PR eingereichter Inhalte und Updates bis zum Merge) erfassen. Prüfe die
+  Zustimmung jedes Co-Autors aus dessen eigenem GitHub-Konto. Die CLA räumt
+  Ben1991 eine nicht ausschließliche, kommerzielle und unterlizenzierbare
+  Nutzungslizenz ein; das Copyright bleibt bei den Beitragenden. Frühere
+  Beiträge außerhalb dieses PRs werden nicht rückwirkend erfasst.
+  Issue-Berichte und Featurewünsche ohne schützbares Werk benötigen keine
+  Zustimmung.
+- Führe die CLA-Prüfung nur aus dem vertrauenswürdigen Basis-Commit über
+  `pull_request_target` aus. Checkout von PR-Dateien, Ausführung von PR-Code
+  oder Auswertung eines PR-eigenen Prüfers für die Annahmeentscheidung sind
+  unzulässig. Der Branch-Schutz muss den Status `Contributor CLA agreement`
+  verpflichtend verlangen.
 
 ## Geräte- und Installationskompatibilität
 
