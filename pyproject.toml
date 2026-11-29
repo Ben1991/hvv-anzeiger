@@ -7,7 +7,7 @@ name = "hvv-anzeiger"
 version = "3.1.1"
 description = "HVV departure display for Raspberry Pi, Home Assistant and ESPHome"
 readme = "README.md"
-license = "GPL-3.0-only WITH LicenseRef-Commons-Clause-v1.0"
+license = "GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
