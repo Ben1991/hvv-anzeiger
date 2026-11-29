@@ -17,7 +17,7 @@ from esphome.components import esp32, time
 DEPENDENCIES = ["esp32", "wifi", "json"]
 Cyd = cg.esphome_ns.namespace("hvv_cyd").class_("Cyd", cg.Component)
 DEFAULT_WEB_PASSWORD = "hvv-anzeiger"  # noqa: S105 - documented initial password
-VERSION_FILE = Path(__file__).resolve().parents[3] / "hvv_display" / "VERSION"
+VERSION_FILE = Path(__file__).resolve().parents[2] / "VERSION"
 APP_VERSION = VERSION_FILE.read_text(encoding="ascii").strip()
 
 
