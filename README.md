@@ -512,7 +512,8 @@ verschlüsselte ESPHome-API optional zur Anzeige der Gerätesensoren nutzen.
    und speichere. Gespeicherte Einstellungen bleiben im CYD erhalten; weitere
    Änderungen gehen direkt im Browser. Die
    [Schritt-für-Schritt-Anleitung](docs/esp32-stations.md#im-browser-konfigurieren)
-   erklärt auch Fehlerbehebung und YAML-Wiederherstellung.
+   erklärt auch Fehlerbehebung und wie du per USB auf YAML-Startwerte
+   zurücksetzt.
 
 #### CYD später selbst per WLAN (OTA) aktualisieren
 
@@ -618,8 +619,9 @@ Die Ausgaben beider Systeme folgen demselben versionierten Display-Datenmodell;
 Konfiguration und Laufzeit bleiben getrennt. Pi-Änderungen erfolgen über die
 Weboberfläche oder `config.json`. CYD-Änderungen erfolgen nach der einmaligen
 Aktivierung im Browser und werden im Gerätespeicher gehalten.
-`esphome/hvv-cyd.local.yaml` liefert die Startwerte und dient als Alternative
-zur Wiederherstellung. Siehe
+`esphome/hvv-cyd.local.yaml` liefert die Startwerte; nach Browser-Speicherung
+ist zum Wiederherstellen ein vollständiges Löschen des Flashs per USB nötig.
+Siehe
 [Haltestellen im ESP32-Profil ändern](docs/esp32-stations.md).
 
 Die Playwright-Ende-zu-Ende-Prüfung belegt den Browserablauf mit simulierten

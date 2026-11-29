@@ -84,12 +84,26 @@ Filter einmal aus den aktuellen Geofox-Vorschlägen neu aus. Beim ersten
 bestätigten **Speichern** schreibt das Gerät die Auswahl dauerhaft in seinen
 Flash. Danach hat diese gespeicherte Auswahl Vorrang vor
 `hvv_stations_json`. Das YAML-Profil bleibt als Ersteinrichtungs- und
-Wiederherstellungsweg verfügbar. Entfernst du die Passwort-Substitution und
+Ersteinrichtungsquelle verfügbar. Entfernst du die Passwort-Substitution und
 überträgst die Firmware erneut, bleibt der Webzugang mit dem Standardpasswort
-`hvv-anzeiger` aktiv; das Gerät zeigt wieder die YAML-Startwerte und meldet in
-der Webseite, dass das Standardpasswort gesetzt ist. Der gespeicherte Satz
-bleibt im Gerätespeicher und wird wieder übernommen, sobald du die Webseite
-aufrufst und dich anmeldest.
+`hvv-anzeiger` aktiv. Bereits im Browser gespeicherte Haltestellen bleiben im
+Flash und haben weiter Vorrang vor `hvv_stations_json`; das erneute Flashen
+allein setzt sie nicht zurück.
+
+Um tatsächlich wieder mit den YAML-Startwerten zu beginnen, lösche den
+gesamten Flash und spiele die Firmware anschließend per USB neu auf. Dabei
+werden auch die Firmware und alle Geräteeinstellungen gelöscht; OTA ist danach
+nicht möglich, bis die Firmware per USB wieder installiert wurde. Ersetze
+`COM4` durch den CYD-Port im Windows-Geräte-Manager:
+
+```powershell
+.\.venv-esphome\Scripts\python.exe -m esptool --chip esp32 --port COM4 erase-flash
+.\.venv-esphome\Scripts\python.exe -m esphome run esphome/hvv-cyd.local.yaml --device COM4
+```
+
+Der zweite Befehl baut das lokale Profil neu und flasht es über USB. Deine
+privaten YAML- und Secrets-Dateien bleiben dabei erhalten. Danach nutzt das CYD
+wieder `hvv_stations_json` als Ausgangswert.
 
 ## Eine Haltestelle eintragen (YAML)
 
