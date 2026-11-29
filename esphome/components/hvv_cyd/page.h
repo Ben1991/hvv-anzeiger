@@ -425,23 +425,10 @@ async function init() {
     boot.append(button('Wiederholen', init));
   }
 }
-async function loadAppInfo() {
-  try {
-    const response = await fetch('/api/info', {
-      headers: {'X-HVV-Config':'1'}, cache:'no-store'
-    });
-    if (!response.ok) return;
-    const data = await response.json();
-    const version = data.meta && data.meta.version;
-    if (typeof version === 'string')
-      byId('app-version').textContent = version;
-  } catch {}
-}
 init();
-loadAppInfo();
 </script>
 </main>
-<footer class="app-footer">HVV-Anzeiger <span id="app-version">wird geladen …</span> by Ben1991 &ndash; Free for personal use only | <a href="https://github.com/Ben1991/hvv-anzeiger" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+<footer class="app-footer">HVV-Anzeiger <span>{{HVV_VERSION}}</span> by Ben1991 &ndash; Free for personal use only | <a href="https://github.com/Ben1991/hvv-anzeiger" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </html>)HVVPAGE";
 
 }  // namespace esphome::hvv_cyd
