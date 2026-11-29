@@ -179,7 +179,7 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("Niemals direkt auf `main`", contributing)
         self.assertIn("100 Prozent", contributing)
         self.assertIn(
-            "GPL-3.0-only WITH LicenseRef-Commons-Clause-v1.0", contributing
+            "GPL-3.0-only AND LicenseRef-Commons-Clause-v1.0", contributing
         )
         self.assertIn("GNU GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3, 29 June 2007", license_text)
