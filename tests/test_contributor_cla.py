@@ -9,11 +9,13 @@
 
 import unittest
 from pathlib import Path
+from unittest.mock import call, patch
 
 from scripts.verify_contributor_cla import (
     DEPENDABOT_LOGIN,
     collect_contributors,
     current_cla_version,
+    github_api_workflow_runs,
     github_username_from_email,
     is_verified_dependabot_update,
     latest_cla_run_for_pr,
@@ -176,6 +178,37 @@ class ContributorCLATest(unittest.TestCase):
         }
         self.assertEqual(latest_cla_run_for_pr(runs, 145, "head")["id"], 2)
         self.assertIsNone(latest_cla_run_for_pr(runs, 145, "missing"))
+
+    def test_workflow_runs_are_paginated_until_a_short_page(self) -> None:
+        with patch(
+            "scripts.verify_contributor_cla.github_api_json",
+            side_effect=[
+                {"workflow_runs": [{"id": 1}] * 100},
+                {"workflow_runs": [{"id": 101}]},
+            ],
+        ) as api:
+            result = github_api_workflow_runs(
+                "/repos/Ben1991/hvv-anzeiger/actions/workflows/contributor-cla.yml/runs"
+                "?event=pull_request_target",
+                "token",
+            )
+
+        self.assertEqual(len(result["workflow_runs"]), 101)
+        self.assertEqual(
+            api.call_args_list,
+            [
+                call(
+                    "/repos/Ben1991/hvv-anzeiger/actions/workflows/contributor-cla.yml/runs"
+                    "?event=pull_request_target&per_page=100&page=1",
+                    "token",
+                ),
+                call(
+                    "/repos/Ben1991/hvv-anzeiger/actions/workflows/contributor-cla.yml/runs"
+                    "?event=pull_request_target&per_page=100&page=2",
+                    "token",
+                ),
+            ],
+        )
 
     def test_maps_github_noreply_addresses_only(self) -> None:
         self.assertEqual(

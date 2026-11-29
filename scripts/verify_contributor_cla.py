@@ -251,6 +251,25 @@ def github_api_pages(path: str, token: str) -> list[dict[str, Any]]:
     raise RuntimeError(f"GitHub API returned too many pages for {repo_path}.")
 
 
+def github_api_workflow_runs(path: str, token: str) -> dict[str, list[dict[str, Any]]]:
+    """Fetch every workflow-run page, failing closed if the page cap is hit."""
+    runs: list[dict[str, Any]] = []
+    separator = "&" if "?" in path else "?"
+    for page in range(1, 101):
+        payload = github_api_json(
+            f"{path}{separator}per_page=100&page={page}", token
+        )
+        if not isinstance(payload, dict) or not isinstance(
+            payload.get("workflow_runs"), list
+        ):
+            raise RuntimeError(f"GitHub API returned invalid workflow runs for {path}.")
+        page_runs = payload["workflow_runs"]
+        runs.extend(page_runs)
+        if len(page_runs) < 100:
+            return {"workflow_runs": runs}
+    raise RuntimeError(f"GitHub API returned too many workflow-run pages for {path}.")
+
+
 def main() -> int:
     """Check this pull request's authors against valid CLA comments."""
     token = os.environ.get("GITHUB_TOKEN", "")
@@ -411,9 +430,9 @@ def recheck_after_comment() -> int:
             raise ValueError("GitHub did not provide the pull request head SHA.")
         runs_path = (
             f"/repos/{repo_path}/actions/workflows/contributor-cla.yml/runs"
-            "?event=pull_request_target&per_page=100"
+            "?event=pull_request_target"
         )
-        runs_data = github_api_json(runs_path, token)
+        runs_data = github_api_workflow_runs(runs_path, token)
         run = latest_cla_run_for_pr(runs_data, number, head_sha)
         if run is None:
             print(
@@ -425,7 +444,7 @@ def recheck_after_comment() -> int:
             if run.get("status") == "completed":
                 break
             time.sleep(15)
-            runs_data = github_api_json(runs_path, token)
+            runs_data = github_api_workflow_runs(runs_path, token)
             run = latest_cla_run_for_pr(runs_data, number, head_sha)
             if run is None:
                 raise ValueError(

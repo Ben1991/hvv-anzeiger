@@ -28,7 +28,7 @@ class ProjectArtifactTest(unittest.TestCase):
         ):
             package = runpy.run_path(str(ROOT / "hvv_display" / "__init__.py"))
 
-        self.assertEqual(package["__version__"], "3.1.1")
+        self.assertEqual(package["__version__"], "3.1.2")
 
     def test_cyd_profile_matches_supplied_2_8_inch_board(self) -> None:
         profile = (ROOT / "esphome" / "hvv-cyd.yaml").read_text(encoding="utf-8")
@@ -249,7 +249,7 @@ class ProjectArtifactTest(unittest.TestCase):
         self.assertIn("ein Anspruch auf Zugang besteht jedoch nicht", readme)
         self.assertEqual(codeowners.strip().splitlines()[-1], "* @Ben1991")
         version_file = ROOT / "esphome" / "VERSION"
-        self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.1")
+        self.assertEqual(version_file.read_text(encoding="ascii").strip(), "3.1.2")
         self.assertIn('dynamic = ["version"]', project)
         self.assertIn(
             'version = {file = ["esphome/VERSION"]}',
