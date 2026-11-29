@@ -675,6 +675,8 @@ Die Einrichtung ist in der [ESP32-Anleitung](docs/esp32-setup.md) beschrieben.
 Eine passende 3D-gedruckte Hülle für den ESP32 kann in deiner Wunschfarbe bei
 [3DprintsByBen auf Etsy](https://3dprintsbybenstudio.etsy.com) oder per Nachricht
 an den Repository-Owner bestellt werden.
+Wenn du die Hülle selbst drucken möchtest, findest du die Datei auch
+[bei MakerOnline zum Download](https://www.makeronline.com/en/model/ESP32%202.8%20inch%20casing%20for%20double%20USB%20boards/359133.html?trackModuleType=10).
 
 > Dieses Repository ist ein unabhängiges Open-Source-Projekt. Es ist kein
 > offizielles Produkt von hvv, HOCHBAHN oder Geofox.
