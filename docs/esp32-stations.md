@@ -69,6 +69,27 @@ und Basic-Auth über HTTP verschlüsselt das Passwort nicht.
    **Speichern**. Bei einer Geofox-Wartezeit wird **Wiederholen** nach Ablauf
    der angezeigten Pause freigeschaltet. Prüfe danach die Abfahrten am CYD.
 
+### Screenshots: Speichern und Fehlerfall
+
+Die Bilder stammen aus dem automatisierten Browser-Ende-zu-Ende-Test. Sie
+zeigen Beispieldaten (Altona, Hamburg, Linien 21 und 22) und simulierte
+Geräteantworten, keine aktuelle Live-Konfiguration. Im Fehlerfall bleiben die
+eingegebenen Haltestellen und Routen im Formular erhalten.
+
+<details>
+<summary>Erfolgreich gespeichert</summary>
+
+![CYD-Konfiguration nach erfolgreichem Speichern](screenshots/cyd-config-happy.png)
+
+</details>
+
+<details>
+<summary>Speichern fehlgeschlagen, Eingaben erhalten</summary>
+
+![CYD-Konfiguration nach fehlgeschlagenem Speichern mit erhaltenen Eingaben](screenshots/cyd-config-unhappy.png)
+
+</details>
+
 Die Seite zeigt Geofox-Kennungen und technische Antworten nicht an.
 Geofox-Zugangsdaten bleiben in der Firmware. Das CYD spricht Geofox direkt
 über HTTPS mit Zertifikatsprüfung an. Suchanfragen werden gebündelt und

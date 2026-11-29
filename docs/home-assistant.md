@@ -18,7 +18,7 @@ Flashen stehen unter [ESP32/CYD](esp32-setup.md) und
 ### Vorhandener Raspberry Pi
 
 Bei einer neuen Pi-Installation zuerst die
-[Pi-Installationsanleitung](../README.md#installieren) ausführen.
+[Pi-Installationsanleitung](complete-guide.md#installieren) ausführen.
 Eine vorhandene Installation im ursprünglichen Repository aktualisieren:
 
 ```sh
@@ -27,7 +27,7 @@ cd ~/hvv-anzeiger
 ```
 
 Danach den vorhandenen HTTPS-Webdienst nutzen. Die Details zu Prüfung,
-Datenerhalt und Rollback stehen unter [Pi-Updates](../README.md#anwendung-aktualisieren).
+Datenerhalt und Rollback stehen unter [Pi-Updates](complete-guide.md#anwendung-aktualisieren).
 Melde dich bei einer frischen Installation zuerst als `hvv-anzeiger` mit
 dem Erstpasswort `hvv-anzeiger` am Pi-Webdienst an und ändere es. Verwende
 das neue Passwort für Home Assistant.
@@ -38,7 +38,7 @@ Für HA OS ist ein Zertifikat einer bereits vertrauten CA für eine eigene Domai
 mit lokaler DNS-Auflösung der unkomplizierteste Weg. Ein vorhandenes selbst
 signiertes Pi-Zertifikat wird vom REST-Sensor nicht automatisch akzeptiert.
 
-Bei einem eigenständigen CYD folge dem [ESP32-Weg in der README](../README.md#home-assistant-mit-esp32).
+Bei einem eigenständigen CYD folge dem [ESP32-Weg in der README](esp32-setup.md).
 
 ### Container auf Linux/NAS
 
@@ -280,7 +280,7 @@ installiert die neue Version mit Erhalt von Konfiguration und Zugangsdaten.
 Der Installer prüft die neue Installation und stellt bei Fehlern den vorherigen
 Stand wieder her. Danach `./diagnose.sh` unter `/opt/hvv-anzeiger` und die
 HTTPS-Weboberfläche prüfen. Alle Befehle stehen in der
-[Pi-Updateanleitung](../README.md#anwendung-aktualisieren).
+[Pi-Updateanleitung](complete-guide.md#anwendung-aktualisieren).
 
 ### Python-Hintergrunddienst im Container
 

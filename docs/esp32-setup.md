@@ -5,7 +5,7 @@ zum Laufen. Es holt die Abfahrten direkt von Geofox. Ein Raspberry Pi ist
 dafür nicht erforderlich. Codex und Home Assistant sind optional.
 
 Wenn du stattdessen einen Raspberry Pi mit einem separaten ILI9341-Display
-hast, folge der [Pi-Anleitung](../README.md#hier-anfangen).
+hast, folge der [Pi-Anleitung](../README.md#welche-variante-passt-zu-mir).
 
 ## Schnellstart für Windows: CYD einrichten und flashen
 
@@ -22,7 +22,7 @@ zuverlässig. Für andere Displayrevisionen siehe
 1. Lege dein CYD, ein USB-Datenkabel, den Namen und das Passwort deines
    2,4-GHz-WLANs und deinen Geofox-Zugang bereit. Das USB-Kabel muss Daten
    übertragen können. Bei einem reinen Ladekabel taucht später kein Anschluss
-   zur Auswahl auf. [Geofox-Zugang beantragen](../README.md#geofox-zugang-beantragen)
+   zur Auswahl auf. [Geofox-Zugang beantragen](../README.md#was-brauche-ich)
 2. Installiere [Git für Windows](https://git-scm.com/download/win) und
    [Python 3.12](https://www.python.org/downloads/windows/). Lass den
    Python Launcher bei der Installation ausgewählt.
