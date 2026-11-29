@@ -138,6 +138,10 @@ std::string as_single_station(JsonObjectConst station) {
 }  // namespace
 
 void Cyd::start(const std::string &user, const std::string &password) {
+  ESP_LOGI(TAG,
+           "HVV-Anzeiger %s by Ben1991 (https://github.com/Ben1991/hvv-anzeiger) "
+           "- Free for personal use only",
+           version_.c_str());
   // The IDF client's debug output includes outgoing HTTP headers.
   esp_log_level_set("HTTP_CLIENT", ESP_LOG_WARN);
   geofox_user_ = user;
@@ -371,7 +375,7 @@ void Cyd::start_server() {
     return;
   }
   for (const auto &[method, uri] : std::initializer_list<std::pair<httpd_method_t, const char *>>{
-           {HTTP_GET, "/"}, {HTTP_GET, "/config"}, {HTTP_POST, "/config"},
+           {HTTP_GET, "/"}, {HTTP_GET, "/api/info"}, {HTTP_GET, "/config"}, {HTTP_POST, "/config"},
            {HTTP_POST, "/search"}, {HTTP_POST, "/lines"}}) {
     httpd_uri_t handler{};
     handler.uri = uri;
@@ -422,6 +426,16 @@ esp_err_t Cyd::serve(httpd_req_t *request) {
                        "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
     httpd_resp_send(request, PAGE, sizeof(PAGE) - 1);
     return ESP_FAIL;
+  }
+  if (request->method == HTTP_GET && uri == "/api/info") {
+    JsonDocument out;
+    JsonObject meta = out["meta"].to<JsonObject>();
+    meta["app"] = "HVV-Anzeiger";
+    meta["version"] = version_;
+    meta["author"] = "Ben1991";
+    meta["license"] = "GPLv3 + Commons Clause (Free for personal use only)";
+    meta["repository"] = "https://github.com/Ben1991/hvv-anzeiger";
+    return reply(request, "200 OK", out);
   }
   // A cross-origin write or lookup would require a preflight. This server
   // grants no CORS permissions, including on GET endpoints.
