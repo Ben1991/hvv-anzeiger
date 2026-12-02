@@ -74,6 +74,7 @@ betrifft:
 - Status und Fehlerhinweise, die auch ohne Farbe verständlich sind;
 - schmale Ansichten, vergrößerten Text und reduzierte Bewegung;
 - Screenreader-Ausgabe bei neuen oder wesentlich geänderten Steuerelementen.
+- Betroffene Menschen möglichst früh in Entwürfe und Nutzertests einbeziehen.
 
 Führe die vorhandenen Browserprüfungen aus, wenn du deren Oberfläche änderst,
 und beschreibe im Pull Request, was du tatsächlich geprüft hast. Automatisierte
