@@ -105,6 +105,7 @@ Du kannst außerdem ein
 - [ESP32/CYD einrichten und flashen](docs/esp32-setup.md)
 - [CYD-Haltestellen und Routen einstellen](docs/esp32-stations.md)
 - [Home Assistant verbinden](docs/home-assistant.md)
+- [Barrierefreiheit](accessibility.md)
 - [Sicherheitshinweise](SECURITY.md)
 - [Aktuelle Versionen und Änderungen](https://github.com/Ben1991/hvv-anzeiger/releases)
 - [Mitwirken am Projekt](CONTRIBUTING.md)
